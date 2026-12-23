@@ -17,6 +17,76 @@ h1,h2,h3{font:normal clamp(35px,4vw,59px)/1.08 Georgia,serif;letter-spacing:-.04
 @media print{header,#snow,#woods,button,.card .row{display:none!important}.card{box-shadow:none;outline:none;padding:0}main{padding:0}}
 .extra{border:1px solid #be9769;border-radius:14px;padding:15px;margin:18px 0;text-align:left;overflow-wrap:anywhere}.extra summary{cursor:pointer;font:bold 18px Georgia;color:var(--red)}.extra p{font-size:16px;margin:12px 0}.extra .letter{font-size:20px}select{display:block;color:inherit;background:#fffaf3;font:16px 'Segoe UI',sans-serif;width:100%;padding:12px;border-radius:10px;border:1px solid #be9769;margin:8px 0 16px}input[type=datetime-local]{min-width:0;max-width:100%}
 .attachment,.snap img{width:100%;max-height:52vh;object-fit:contain}.snap{background:white;color:#27443b;padding:12px;margin:22px auto 32px;box-shadow:0 7px 24px #65442127;transform:rotate(-2deg);font:italic 21px/1.45 Georgia}.snap p{margin:10px}.extra input[type=file]{font-size:14px;padding:8px}.extra button{max-width:100%}.extra input::file-selector-button{background:var(--green);border:none;border-radius:14px;color:white;padding:8px 12px}
+
+/* Keep the letter comfortable to use with a thumb and a phone keyboard. */
+html{-webkit-text-size-adjust:100%}
+button,summary,select{touch-action:manipulation;cursor:pointer}
+input,textarea,select{min-width:0;max-width:100%;scroll-margin-block:12vh}
+button{max-width:100%;overflow-wrap:anywhere}
+.primary svg,.brand svg,.sound{flex-shrink:0}
+@media (max-width:850px),(pointer:coarse){
+  button,summary,select,input{min-height:44px}
+  .sound{width:44px;height:44px}
+  .extra summary{padding-block:11px}
+  .card .row{gap:8px}
+  .card .primary{margin:12px auto;padding:14px 18px;gap:10px}
+  .seal,.seal .art{animation:none}
+  #snow i:nth-child(n+29){display:none}
+  .extra input[type=file]{font-size:16px}
+  .extra{padding:12px}
+  .letter{font-size:19px;line-height:1.65}
+  textarea[rows="10"]{height:clamp(210px,41svh,390px)}
+  input[type=datetime-local]{display:block;width:100%;padding:12px 5px;font-size:16px;appearance:none}
+}
+@media(max-width:850px){
+  header{padding:12px 0;gap:4px}
+  header .row{flex-wrap:nowrap;gap:0}
+  header button{white-space:nowrap}
+  .brand{font-size:clamp(17px,5vw,23px);letter-spacing:-.9px}
+  .brand svg{width:28px}
+  .home{padding:clamp(10px,4svh,42px) 0 7svh;width:90%}
+  main:not(.home){padding:1.5svh 3.5% max(70px,env(safe-area-inset-bottom))}
+  .intro p{font-size:clamp(16px,4.2vw,18px);line-height:1.55;margin:15px auto 20px;text-wrap:balance}
+  .intro .row{gap:3px}
+  h1{font-size:clamp(35px,10.65vw,72px)}
+  .home .art{margin-top:6px;width:min(84%,400px)}
+  .card .label{flex-wrap:nowrap}
+  .card .label:before,.card .label:after{flex-shrink:0}
+  .card .seal{width:100%;padding:0}
+  .seal .art{width:min(90%,310px)}
+  .card .art{filter:drop-shadow(2px 9px 7px #67371420)}
+  .card .primary{width:100%}
+  .card form .row .primary{width:auto;margin-inline:0}
+  .snap{transform:rotate(-1deg)}
+}
+@media(max-width:410px){
+  .help span{display:none}
+  .help:before{content:'?';font:italic bold 21px Georgia}
+  .help{width:44px}
+}
+@media(max-width:365px),(max-height:660px) and (orientation:portrait){
+  .home{padding-top:6px}
+  .intro p{margin:10px auto 14px}
+  .home h1{margin:10px 0}
+  .home .art{width:min(72%,260px);margin-top:0}
+  .card{padding:24px 19px}
+  .card h2{font-size:29px}
+  .card .primary{font-size:15px;padding:13px}
+  .label{letter-spacing:1.5px}
+}
+@media(min-width:560px) and (max-height:540px) and (orientation:landscape){
+  header{padding:5px 0;width:92%}
+  .home{display:grid;grid-template-columns:55% 45%;min-height:calc(100svh - 60px);padding:6px 0 20px;text-align:left;width:90%}
+  .home .art{width:100%;margin:0}
+  .intro .label,.intro .row{justify-content:flex-start}
+  .intro .row{flex-direction:row;flex-wrap:wrap;gap:4px}
+  .intro .row button{font-size:14px;padding:10px}
+  .intro h1{font-size:min(5.5vw,11svh);margin:8px 0}
+  .intro p{font-size:15px;line-height:1.35;margin:0 0 10px}
+  .intro .label{font-size:10px}
+  #woods svg{min-height:60px;height:16%}
+}
+@media(prefers-reduced-motion:reduce){#snow{display:none}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
 <path id="pine" d="M0 0L-14 39 -7 36 -24 68 -13 63 -36 102 -21 96 -46 138 -27 130 -55 176 -5 162 -5 192 5 192 5 162 55 176 27 130 46 138 21 96 36 102 13 63 24 68 7 36 14 39Z"/>
@@ -47,7 +117,7 @@ h1,h2,h3{font:normal clamp(35px,4vw,59px)/1.08 Georgia,serif;letter-spacing:-.04
 </g></defs></svg>
 <div id="woods"></div><div id="snow"></div>
 <header><button class="brand" onclick="home()"><svg width="43" height="36" viewBox="0 0 48 40"><g transform="rotate(-10 24 20)"><rect x="3" y="7" width="42" height="28" rx="3" fill="#bf3535"/><path d="M4 9L24 24 44 9M5 34L19 20M43 34L29 20" stroke="#ffecc6" stroke-width="1.5" fill="none"/><use href="#heart" fill="#fff4d5" transform="translate(24 21) scale(.32)"/></g></svg>Dear December</button>
-<div class="row"><button onclick="how()">How it works</button><button class="sound" aria-label="Toggle music" title="Toggle music" onclick="music(this)" aria-pressed="false"></button></div></header>
+<div class="row"><button class="help" aria-label="How it works" onclick="how()"><span>How it works</span></button><button class="sound" aria-label="Toggle music" title="Toggle music" onclick="music(this)" aria-pressed="false"></button></div></header>
 <main id="app"></main>
 <script>
 
@@ -217,7 +287,7 @@ screen=shareReply
 let {from,to,theme,memory,time,ritual}=gift
 payload=await encode({from,to,theme,memory,time,ritual,answer,rsvp,kind:'reply'})
 url=location.href.split('#')[0]+'#gift='+payload
-show(`<div class="label">Return post</div><h2>Ready for ${esc(from)}</h2><p>Send the postcard yourself. Nothing has been sent yet.</p>${publicSite()?`<input aria-label="Postcard link" readonly value="${esc(url)}">${primary('Copy postcard link','copyGift()')}<div role="status"></div>`:''}<button class="mini" onclick="downloadGift(true)">Download postcard (.html)</button><p class="small">Anyone with a copy can read your postcard.</p><button class="link" onclick="postcard()">Back</button>`,theme)}
+show(`<div class="label">Return post</div><h2>Ready for ${esc(from)}</h2><p>Send the postcard yourself. Nothing has been sent yet.</p>${publicSite()?`<input aria-label="Postcard link" readonly value="${esc(url)}">${primary('Copy postcard link','copyGift()')}<div role="status"></div>`:''}<button class="mini" onclick="downloadGift(true)">Download postcard (.html)</button><p class="small">Anyone with a copy can read your postcard.</p><button class="link" onclick="postcard()">Back</button>`,theme);if(publicSite())addShareButton(app.querySelector("[role=status]"),url,"postcard")}
 function publicSite(){return /^https?:$/.test(location.protocol)&&!['localhost','127.0.0.1','[::1]'].includes(location.hostname)}
 
 let payload,url
@@ -255,7 +325,16 @@ if(!ready())return
 payload=await encode(pack(d));url=location.href.split('#')[0]+'#gift='+payload
 let local=location.protocol==='file:'||['localhost','127.0.0.1','[::1]'].includes(location.hostname)
 screen=wrap
-show(`<div class="label">Ready to send</div><h2>For <em>${esc(d.to)}</em>, with love</h2>${sharingOptions()}<p class="small">Anyone with the file or link can open the gift and bonus note. Your friend’s own wish is never saved or sent back. It includes your memory, appreciation, award and secret note alongside your edited letter, invitation and any “miss me” note. Keep a copy before closing this page.</p><button class="link" onclick="edit()">Edit letter</button>`,d.theme)}
+show(`<div class="label">Ready to send</div><h2>For <em>${esc(d.to)}</em>, with love</h2>${sharingOptions()}<p class="small">Anyone with the file or link can open the gift and bonus note. Your friend’s own wish is never saved or sent back. It includes your memory, appreciation, award and secret note alongside your edited letter, invitation and any “miss me” note. Keep a copy before closing this page.</p><button class="link" onclick="edit()">Edit letter</button>`,d.theme);if(publicSite()&&!media.song&&!media.photo)addShareButton(app.querySelector("[role=status]"),url,"gift")}
+function addShareButton(container,link,title){
+if(!navigator.share||!container||!link)return
+const share=document.createElement('button')
+share.type='button';share.className='mini';share.textContent='Share '+title
+share.onclick=async()=>{
+try{await navigator.share({title:'Dear December',url:link})}
+catch(e){if(e.name!=='AbortError'){share.textContent='Use the copy button instead';share.disabled=true}}
+}
+container.before(share)}
 async function copyGift(){let status=app.querySelector('[role=status]');try{await navigator.clipboard.writeText(url);status.textContent='Link copied!'}catch{app.querySelector('input').select();status.textContent='Copy the selected link.'}}
 function downloadGift(reply=false,pass=""){
 let html=document.documentElement.cloneNode(true)
@@ -388,7 +467,7 @@ box.textContent='Uploaded. Keep this '+(publicSite()?'link':'pass')+' to open th
 let b=document.createElement('button');b.className='mini'
 if(publicSite()){
 let input=document.createElement('input');input.readOnly=true;input.value=location.href.split('#')[0]+'#gift='+pass
-box.append(input);b.textContent='Copy Firebase link';b.onclick=async()=>{try{await navigator.clipboard.writeText(input.value);b.textContent='Copied!'}catch{input.select()}}
+box.append(input);addShareButton(input,input.value,'gift');b.textContent='Copy Firebase link';b.onclick=async()=>{try{await navigator.clipboard.writeText(input.value);b.textContent='Copied!'}catch{input.select()}}
 }else{b.textContent='Download online pass';b.onclick=()=>downloadGift(false,pass)}
 box.append(b);btn.hidden=true;btn.style.display='none'
 }catch{box.textContent='Couldn’t confirm the upload. Check your connection and Firebase permissions. You can still download the complete offline gift.';btn.disabled=false}
