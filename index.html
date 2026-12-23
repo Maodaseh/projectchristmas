@@ -87,6 +87,124 @@ button{max-width:100%;overflow-wrap:anywhere}
   #woods svg{min-height:60px;height:16%}
 }
 @media(prefers-reduced-motion:reduce){#snow{display:none}}
+/* Gift workshop and keepsakes */
+:root{--gold:#ae7027;--soft:#f6e8d4}
+button:disabled{opacity:.52;cursor:default}
+button svg{flex-shrink:0}
+body{--accent:#f9edda}
+body.midnight{--accent:#e3eaf1}
+body.rose{--accent:#fbe0df}
+.card.wide{width:min(100%,780px)}
+.card h3{font-size:26px;letter-spacing:-.6px}
+.card p.hint,.hint{font:15px/1.55 "Segoe UI",sans-serif;color:inherit;opacity:.88;margin:8px auto 16px;white-space:normal}
+.card p.preserve{white-space:pre-wrap}
+button.mini[aria-pressed=true],.moods button[aria-pressed=true]{background:var(--green);color:white}
+.card .row.spread{justify-content:space-between}
+.card .row.spread>*{margin:0}
+.toolmenu{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:18px 0;text-align:left}
+.toolmenu button,.entry{display:flex;align-items:center;gap:12px;text-align:left;padding:15px;background:#fffcf7;border:1px solid #ac805c55;border-radius:14px;width:100%;min-width:0;line-height:1.35;color:var(--green)}
+.toolmenu button:hover,.entry:hover{border-color:#b86648;background:#fffbf0}
+.toolmenu b,.entry b{font:600 18px/1.25 Georgia;letter-spacing:-.3px}
+.toolmenu small,.entry small{display:block;font-size:13px;font-weight:400;margin-top:4px}
+.toolmenu .chosen{background:var(--accent);border-color:var(--green)}
+.toolmenu button>span:nth-child(2),.entry>span:nth-child(2){flex:1}
+.entry{margin:14px 0}
+.entry i,.toolmenu i{font:23px Georgia}
+.medal{display:grid;place-items:center;flex:none;width:43px;height:43px;border-radius:50%;color:var(--red);background:#fbe9dd}
+.toolmenu button:nth-child(3n+2) .medal,.entry .medal{color:#245d51;background:#e0eee6}
+.toolmenu button:nth-child(3n+3) .medal{color:#895513;background:#ffefc9}
+.medal svg{width:25px;height:25px}
+.band{border-radius:15px;background:var(--accent);padding:17px;margin:15px 0}
+.band>p:last-child{margin-bottom:0}
+.card hr{border:0;border-top:1px solid #bb966552;margin:20px 0}
+.stickyfoot{position:sticky;z-index:2;bottom:0;background:var(--paper);padding:8px 0 max(10px,env(safe-area-inset-bottom));border-top:1px solid #b797605c}
+.card .stickyfoot .primary{margin:0}
+.tick{display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:500;padding:11px 0;min-height:46px;cursor:pointer}
+.tick input{width:20px;height:20px;min-height:0;flex-shrink:0;accent-color:var(--green);margin:2px 0 0;padding:0}
+.card audio{display:block;width:100%;max-width:100%;height:46px;margin:10px 0}
+.rollitem{display:grid;grid-template-columns:85px 1fr;gap:10px;align-items:center;padding:12px 0;border-top:1px solid #bf985966}
+.rollitem img{width:100%;height:90px;object-fit:cover;border-radius:8px}
+.rollitem .row{gap:5px}
+.rollitem input{margin-bottom:0}
+.card .smallbtn{border:1px solid #be9769;border-radius:12px;padding:6px 12px;min-width:44px;min-height:44px}
+.filepick{cursor:pointer;border:1px dashed #a67b49;text-align:center;padding:17px;background:#fff6;border-radius:15px;margin-top:14px}
+.filepick input{padding:7px;background:none;border:none;margin-bottom:0;font:14px "Segoe UI",sans-serif}
+.panelbody{text-align:left}
+.panelbody .band,.panelbody .row{text-align:center}
+.panelbody .band h3{margin:0 0 10px}
+.photoStage{background:white;border-radius:4px;padding:10px 10px 16px;box-shadow:0 10px 24px #58310c21;margin:15px 0}
+.photoStage img{width:100%;height:min(44svh,400px);object-fit:contain;display:block;background:#f9f5f0}
+.photoStage figcaption{font:italic 20px/1.35 Georgia;margin:14px 4px 0}
+.card .gallerynav{justify-content:space-between;font-variant-numeric:tabular-nums;flex-wrap:nowrap}
+.sky{border-radius:18px;background:radial-gradient(ellipse at bottom,#326579,#142641);padding:24px 16px;color:#fff6d9;position:relative;isolation:isolate;overflow:hidden;margin:16px 0;text-align:center}
+.sky:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 10% 20%,#fff 1px,transparent 1.4px) 0 0 /67px 83px,radial-gradient(circle at 62% 70%,#ffdb88 1px,transparent 1.6px) 0 0 /83px 93px;opacity:.33;z-index:-1}
+.sky .row{align-items:start;justify-content:space-between;flex-wrap:nowrap}
+.sky .row b{width:45%;font:20px Georgia}
+.sky p{font:italic 21px/1.5 Georgia;margin:12px 0}
+.sky svg{width:100%;max-width:415px;display:block;margin:auto;overflow:visible}
+.sky .trail{stroke-dasharray:8 12;animation:travel 2s linear infinite}
+@keyframes travel{to{stroke-dashoffset:-60}}
+@keyframes beat{50%{transform:scale(1.09)}}
+@keyframes squeeze{0%{transform:translateX(-28px) rotate(-16deg)}75%{transform:translateX(4px)}}
+@keyframes flame{50%{transform:scale(.92,1.06) rotate(6deg)}}
+.flame{transform-box:fill-box;transform-origin:bottom center;animation:flame 2s ease-in-out infinite}
+.hug{display:grid;place-items:center;position:relative;width:166px;height:166px;margin:26px auto;border-radius:50%;background:var(--accent);color:var(--red);border:1px solid #e4b098;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.hug svg{width:124px;overflow:visible}
+.hug:active,.hug.sent{animation:beat .8s ease-in-out infinite}
+.hug.sent .squeeze{animation:squeeze .8s both}
+.hug:focus-visible,.smallbtn:focus-visible{outline-offset:4px}
+.noteEnvelope{background:linear-gradient(160deg,#fffdf3,#f7e6c7);border:1px solid #cfac7f;border-radius:9px;margin:14px 0;padding:16px}
+.noteEnvelope summary{padding:10px 0;cursor:pointer;font:20px Georgia}
+.noteEnvelope p{font:20px/1.6 Georgia;text-align:left}
+.clockgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center}
+.clockgrid span{font:clamp(22px,6vw,33px) Georgia;background:#ffffff12;border-radius:9px;padding:12px 1px;font-variant-numeric:tabular-nums}
+.clockgrid small{display:block;font:12px "Segoe UI",sans-serif}
+.recording{color:var(--red);font-weight:bold}
+.bookpage{border-top:1px solid #ae8d5755;padding:10px 0;break-inside:avoid}
+.bookpage .letter{font-size:19px}
+.bookpage img{max-width:100%;max-height:45vh;object-fit:contain}
+[role=alert]:not(:empty){display:block;margin:12px 0;font-size:15px;color:var(--red)}
+.toolsNote{margin-top:10px;font:italic 18px Georgia}
+@media(max-width:620px){
+ .toolmenu{gap:9px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .toolmenu button{display:flex;flex-direction:column;align-items:flex-start;gap:9px;position:relative;padding:12px}
+ .toolmenu i{position:absolute;right:11px;top:14px}
+ .toolmenu b,.entry b{font-size:16px}
+ .toolmenu small{font-size:13px;line-height:1.35}
+ .medal{width:36px;height:36px}
+ .rollitem{grid-template-columns:62px minmax(0,1fr)}
+ .rollitem img{height:72px}
+ .card .row.actionpair{display:grid;grid-template-columns:1fr 1fr}
+ .card .row.actionpair button{margin:0;padding:12px 6px;font-size:15px}
+ .card h2{font-size:clamp(28px,8.6vw,39px)}
+ .card .entry{padding:12px;gap:9px}
+ .card .band{padding:12px}
+ .rollitem .smallbtn{padding:4px 8px}
+ .sky{padding:20px 10px}
+ .card form .row .primary{max-width:100%}
+}
+@media(max-width:349px){.toolmenu{grid-template-columns:1fr}.toolmenu button{flex-direction:row;align-items:center;padding-right:30px}}
+@media print{.noprint,.stickyfoot{display:none!important}.bookpage{break-inside:auto}.bookpage figure{break-inside:avoid}.bookpage .letter{font-size:14pt}.sky{background:white;color:black}.card{color:black}}
+
+.card .stickyfoot .primary{width:auto;min-width:112px}
+.card .stickyfoot{flex-wrap:nowrap;gap:6px}
+.toolmenu button{scroll-margin-block:90px}
+.card .tick{line-height:1.4}
+.card .toolmenu button>span:last-child.small{font-size:12px;font-weight:700;color:var(--green)}
+.narrowhead{display:flex;justify-content:center;gap:12px;align-items:center}
+.narrowhead h2{font-size:clamp(24px,5vw,37px)}
+.card p.privacy{font-size:14px;text-align:left}
+.galleryback{position:sticky;top:3px;z-index:3;text-align:center;background:var(--paper)}
+.galleryback .link{font-size:14px}
+@media(max-width:620px){
+ .toolmenu button.chosen{padding-top:16px}
+ .toolmenu button.chosen i{display:none}
+ .card .toolmenu .chosen>span.small{position:absolute;right:7px;top:21px;border-radius:10px;border:1px solid;padding:2px 5px}
+ .card .stickyfoot .primary{min-width:0;padding-inline:16px}
+}
+@media(max-width:349px){.card .toolmenu .chosen>span.small{position:static}.toolmenu .chosen{padding:9px}}
+@media(max-width:850px){.card form .row .primary,.card .row.actionpair button{min-height:48px}}
+@media(prefers-reduced-motion:reduce){.hug,.flame,.sky .trail{animation:none}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
 <path id="pine" d="M0 0L-14 39 -7 36 -24 68 -13 63 -36 102 -21 96 -46 138 -27 130 -55 176 -5 162 -5 192 5 192 5 162 55 176 27 130 46 138 21 96 36 102 13 63 24 68 7 36 14 39Z"/>
@@ -148,19 +266,21 @@ b.setAttribute('aria-pressed',!!timer);icon(!!timer)}
 const sample={miss:'Make some chai and put on our bus playlist. I’m probably still singing the wrong words.',ritual:'1',to:'Potato',from:'Manoj',type:'Partners in crime',joke:'Stealing fries before I even sit down',bond:'we could laugh at ourselves even when everything went wrong',another:'those long walks back from the library',now:'I miss our little walks. Can we take one this weekend?',memory:'got lost looking for our first college class',love:'you listen without trying to fix everything',thanks:'staying up with me when I couldn’t sleep',wish:'see just how much you’re capable of',plan:'take that train trip to the mountains',ps:'I’ll even share my fries this time.',tone:'Playful',theme:'Cottage'}
 let d={},step=0,version=0,gift,mode,previous,screen
 function show(html,theme='',landing=false){
+leaveView()
 document.body.className=theme==='Midnight'?'midnight':theme==='Rose'?'rose':''
 app.className=landing?'home':''
 app.innerHTML=landing?html:'<section class="card">'+html+'</section>'
 window.scrollTo(0,0)
+let title=app.querySelector('h1,h2');if(title){title.tabIndex=-1;title.style.outline='none';title.focus({preventScroll:true})}
 }
 function home(){stopSong();
 if(location.hash)try{history.replaceState(null,'',location.href.split('#')[0])}catch{}
 screen=home
-show(`<div class="intro"><div class="label">The Christmas Post</div><h1>Send a little<br><em>Christmas magic</em></h1><p>Turn your favorite memories and inside jokes into a heartfelt Christmas letter for a friend.</p><div class="row">${primary(d.to?'Continue my letter':'Create a letter','ask()')}<button class="link" onclick="demo()">Open a sample</button></div>${d.to?'<button class="link small" onclick="resetDraft()">Start over</button>':''}</div>${art}`,'',true)}
+show(`<div class="intro"><div class="label">The Christmas Post</div><h1>Send a little<br><em>Christmas magic</em></h1><p>Turn your favorite memories and inside jokes into a heartfelt Christmas letter for a friend.</p><div class="row">${primary(d.to?'Continue my letter':'Create a letter',d.letter?'edit()':'ask()')}<button class="link" onclick="demo()">Open a sample</button></div>${d.to?'<button class="link small" onclick="resetDraft()">Start over</button>':''}</div>${art}`,'',true)}
 function resetDraft(){if(confirm('Clear this draft?')){d={};media={};step=version=0;ask()}}
-function how(){if(screen===how)return;previous=screen;screen=how;show(`<div class="label">The Christmas Post</div><h2>How it works</h2><p><b>1 · Tell us about your friend</b><br>Finish a few sentences about the two of you.</p><p><b>2 · Make it yours</b><br>Choose a theme and edit your letter. Everything is written using templates on this device.</p><p><b>3 · Send a surprise</b><br>Share the gift file or a link from the hosted site. Open Christmas together after the letter to light the windows and exchange a postcard. Anyone with it can read the letter.</p>${primary('Go back','previous()')}`)}
+function how(){if(screen===how)return;previous=screen;screen=how;show(`<div class="label">The Christmas Post</div><h2>How it works</h2><p><b>1 · Tell us about your friend</b><br>Use the prompts or choose “Write my own” after adding your names.</p><p><b>2 · Make it yours</b><br>Choose your stationery and add optional touches like photos, candles or a voice note. You can skip all of them.</p><p><b>3 · Send a surprise</b><br>Share the gift file or a link from the hosted site. Friends can choose what to open or send back. Anyone with it can read the letter.</p>${primary('Go back','previous()')}`)}
 const steps=[
-['Who’s this for?','Nicknames are very welcome.',{to:'Your friend’s name',from:'Your name'}],
+['Who’s this for?','Nicknames are welcome. Follow the prompts or write your own letter.',{to:'Your friend’s name',from:'Your name'}],
 ['What’s your friendship like?','Pick the one that feels most like you.',{type:['Partners in crime','Childhood friends','Long-distance friends','My comfort person','Good friends']}],
 ['What’s their superpower?','Give them a funny award. This one’s optional.',{joke:'Gold medal for…'},'Stealing fries without getting caught'],
 ['What’s your favorite memory together?','Pick a moment you’d love to live again.',{memory:'I’ll never forget the time we…'},'laughed so hard we missed our stop'],
@@ -181,10 +301,10 @@ let body=Object.entries(fields).map(([k,v])=>{
 if(Array.isArray(v)){d[k]??=v[0];return `<b>${k==='theme'?'Stationery':k==='tone'?'Letter tone':''}</b><div class="${k==='type'?'choices':'row'}">${v.map(a=>`<button type="button" aria-pressed="${a===d[k]}" class="mini ${a===d[k]?'on':''}" onclick="d.${k}=this.textContent;ask()">${a}</button>`).join('')}</div><br>`}
 let attrs=`name="${k}" maxlength="${step?180:32}" placeholder="${hint||''}" ${optional.includes(k)?'':'required'} oninput="d.${k}=this.value;this.setCustomValidity('')"`
 return `<label>${v}${step?`<textarea rows="3" ${attrs}>${esc(d[k])}</textarea>`:`<input ${attrs} value="${esc(d[k])}">`}</label>`}).join('')
-show(`<div class="track"><div style="width:${100*(step+1)/steps.length}%"></div></div><div class="label">Question ${step+1} of ${steps.length}</div><h2>${title}</h2><p>${sub}</p><form>${body}<div class="row"><button type="button" onclick="step? (step--,ask()):home()">Back</button><button class="primary" style="margin:10px">${step===steps.length-1?'Create my letter':'Continue'} ${arrow}</button></div></form>`,d.theme)
+show(`<div class="track"><div style="width:${100*(step+1)/steps.length}%"></div></div><div class="label">Question ${step+1} of ${steps.length}</div><h2>${title}</h2><p>${sub}</p><form>${body}<div class="row"><button type="button" onclick="step? (step--,ask()):home()">Back</button><button class="primary" style="margin:10px">${step===steps.length-1?'Create my letter':step===0?'Guide me':'Continue'} ${arrow}</button></div>${step===0?'<button class="link" type="button" onclick="startOwn()">Write my own</button>':""}</form>`,d.theme)
 app.querySelector('form').onsubmit=e=>{e.preventDefault()
 for(let el of e.target.querySelectorAll('input,textarea')){d[el.name]=el.value.trim();if(el.required&&!d[el.name]){el.setCustomValidity('Please enter a few words.');el.reportValidity();return}}
-if(step<steps.length-1){step++;ask()}else{let id=JSON.stringify(fieldsForLetter(d));if(id!==d.id){d.id=id;d.letter=generate(d,version)}edit()}}
+if(step<steps.length-1){step++;ask()}else{let id=JSON.stringify(fieldsForLetter(d));if(id!==d.id||d.simple==='yes'){if(!d.letter||confirm('Replace your draft with a letter based on these answers?'))d.letter=generate(d,version);d.id=id}d.simple='';edit()}}
 }
 function fieldsForLetter({to,from,type,memory,another,bond,now,love,thanks,wish,plan,tone}){return {to,from,type,memory,another,bond,now,love,thanks,wish,plan,tone}}
 
@@ -199,25 +319,208 @@ Sentimental:pick('Of all the ways my life could have gone, I’m so grateful I g
 }[x.tone]
 let line={'Partners in crime':'I’m glad we get to be ridiculous together.','Childhood friends':'What a gift to have someone who remembers the little versions of us.','Long-distance friends':'I wish there were fewer miles between us, especially today.','My comfort person':'With you, I can let my guard down and just be myself.','Good friends':'I’m so happy I get to call you my friend.'}[x.type]
 return ['Dear '+x.to+',',start,'I’ll never forget the time we '+end(x.memory)+' '+pick('I’d happily live that one twice.','That memory still makes me smile.','That’s one of the stories I want us to be telling years from now.'),x.another&&'I still smile when I think about '+end(x.another),x.bond&&'I think we grew close because '+end(x.bond),line+' I love that '+end(x.love),'Thank you for '+end(x.thanks)+' '+pick('It meant more to me than I knew how to say.','I wanted you to know I noticed.','I carry that kindness with me.'),x.now&&end(x.now),'This Christmas, I hope you '+end(x.wish)+(x.plan?' Next year, let’s '+end(x.plan):''),pick('Merry Christmas,','With love this Christmas,','Sending you a Christmas hug,')+'\n'+x.from].filter(Boolean).join('\n\n')}
-function edit(){stopSong();
-screen=edit
-show(`<div class="label">From ${esc(d.from)}</div><h2>Make it yours</h2><label>Your letter<textarea maxlength="3000" rows="10" oninput="d.letter=this.value">${esc(d.letter)}</textarea></label>${mediaFields()}${togetherSettings()}<p class="small">The finished gift also lets your friend make a private wish and open a bonus note. Their wish stays on their screen. This part is hidden in your preview.</p><div class="row"><button onclick="ask()">Back</button><button class="link" onclick="shuffle()">Try another version</button><button class="link" onclick="preview()">Preview gift</button></div>${primary('Wrap my gift','wrap()')}<small role="alert"></small>`,d.theme);paintMedia()}
+/* Optional extras. Only enabled choices enter the outgoing gift. */
+const toolsList={
+ album:['Memory slideshow','Up to six photos & a song','M3 5h18v14H3z M3 16l6-6 5 5 3-3 4 4 M16 8h1'],
+ voice:['Voice message','Record up to 45 seconds','M9 6a3 3 0 016 0v6a3 3 0 01-6 0z M5 11a7 7 0 0014 0 M12 18v4 M9 22h6'],
+ hug:['A virtual hug','A heart to hold','M12 21S2 15 2 8c0-6 7-7 10-2 3-5 10-4 10 2 0 7-10 13-10 13Z'],
+ map:['Two places','Connect your cities','M6 3a4 4 0 014 4q0 3-4 7-4-4-4-7a4 4 0 014-4 M18 10a4 4 0 014 4q0 3-4 7-4-4-4-7a4 4 0 014-4 M4 18q4 4 9 1'],
+ lights:['Two candles','Light one each','M6 10h12v11H6z M12 10Q6 8 12 2Q18 8 12 10 M6 14h12'],
+ notes:['Open when…','Notes for other days','M2 6h20v14H2z M2 6l10 8L22 6 M2 20l7-8 M22 20l-7-8'],
+ midnight:['Christmas countdown','A midnight message','M12 2a10 10 0 110 20 10 10 0 010-20 M12 6v6l4 2'],
+ star:['Wishing star','Share a wish for next year','M12 2l3 7 7 .5-5.5 5 1.7 7-6.2-4-6.2 4 1.7-7-5.5-5L9 9Z'],
+ book:['Our scrapbook','A printable keepsake','M12 6Q6 2 2 5v15q5-3 10 0 5-3 10 0V5q-4-3-10 1v14'],
+ react:['Quiet replies','A no-writing way to reply','M3 4h18v13H9l-6 4z M7 10h.3 M12 10h.3 M17 10h.3'],
+ invite:['Christmas together','Plan a call or a tradition','M3 5h18v16H3z M7 3v5 M17 3v5 M3 11h18 M8 16h3']
+}
+const types=Object.keys(toolsList),notes=[['miss','you miss me'],['low','you’ve had a hard day'],['laugh','you need a laugh'],['proud','you’re celebrating']]
+const choose=(g,k)=>String(g.options||'').split(',').includes(k)
+const artIcon=k=>`<span class="medal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="${toolsList[k][2]}"/></svg></span>`
+const checked=v=>v?' checked':''
+function enable(k,on=true){d.options=types.filter(t=>t===k?on:choose(d,t)).join(',')}
+function menu(keys,editor=false){
+return `<div class="toolmenu">${keys.map(k=>{
+let [name,detail]=toolsList[k],active=editor&&choose(d,k)
+if(!editor)detail=({album:'Browse at your pace',voice:'Press play to listen',hug:'A long-distance squeeze',map:'A little closer tonight',lights:'Light your candle',notes:'Little letters to keep',midnight:'For Christmas morning',star:'Read their wish',book:'Read, print or save',react:'Send a small sign',invite:'See your invitation'})[k]
+return `<button data-tile="${k}" class="${active?'chosen':''}" onclick="${editor?'configure':'visit'}('${k}')">${artIcon(k)}<span><b>${name}</b><small>${detail}</small></span><i aria-hidden="true">${active?'✓':editor?'+':'›'}</i>${active?'<span class="small">Added</span>':''}</button>`
+}).join('')}</div>`}
+function startOwn(){
+let form=app.querySelector('form')
+for(let field of form.querySelectorAll('input')){field.value=field.value.trim();d[field.name]=field.value}
+if(!form.reportValidity())return
+d.simple='yes';d.theme??='Cottage';d.letter??='Dear '+d.to+',\n\n\n\nWith love,\n'+d.from;edit()
+}
+function edit(){
+stopSong();screen=edit
+let keys=types.filter(k=>choose(d,k))
+show(`<div class="label">For ${esc(d.to)}</div><h2>Make it <em>yours</em></h2>
+<label>Your letter<textarea maxlength="3000" rows="8" oninput="d.letter=this.value">${esc(d.letter)}</textarea></label>
+${d.simple==='yes'?`<div class="row moods">${['Cottage','Midnight','Rose'].map(v=>`<button class="mini" aria-pressed="${v===d.theme}" onclick="d.theme=this.textContent;edit()">${v}</button>`).join('')}</div>`:'<div class="row"><button class="link" onclick="shuffle()">Try another version</button><button class="link" onclick="ask()">Edit answers</button></div>'}
+${d.simple!=='yes'?`<label class="tick"><input type="checkbox" onchange="d.hideIntro=!this.checked"${checked(!d.hideIntro)}>Include my memory, appreciation, award and P.S. as separate cards</label>`:''}
+<button class="entry" onclick="workshop()">${artIcon('star')}<span><b>${keys.length?'Personal touches · '+keys.length:'Add a personal touch'}</b><small>${keys.length?keys.map(k=>toolsList[k][0]).join(' · '):'Optional photos, voice, notes & more'}</small></span><i>›</i></button>
+<p class="hint">A letter on its own is lovely. Your friend can skip every extra and read in silence.</p>
+<div class="row actionpair"><button class="mini" onclick="preview()">Preview gift</button>${primary('Wrap my gift','wrap()')}</div>
+<small role="alert"></small>
+${d.simple==='yes'?'<button class="link" onclick="step=0;ask()">Edit names</button>':''}`,d.theme)
+}
+function workshop(){
+screen=workshop
+let count=types.filter(k=>choose(d,k)).length
+show(`<div class="label">Personal touches</div><h2>What feels like <em>you?</em></h2>
+<p class="hint">Pick as many or as few as you like. Only the ones marked “Added” go with your letter.</p>
+${menu(types,true)}
+<div class="stickyfoot row spread"><span class="small">${count?count+' added':'Letter only'}</span>${primary('Done','edit()')}</div>
+${count?'<button class="link" onclick="d.options=\'\';d.hideIntro=true;edit()">Send just the letter</button>':''}`,d.theme)
+app.querySelector('.card').classList.add('wide')
+}
+function textField(key,label,hint='',max=260,one=false){
+let attrs=`maxlength="${max}" placeholder="${esc(hint)}" oninput="d.${key}=this.value"`
+return `<label>${label}${one?`<input ${attrs} value="${esc(d[key])}">`:`<textarea rows="3" ${attrs}>${esc(d[key])}</textarea>`}</label>`}
+function configure(key){
+screen=()=>configure(key)
+let [title]=toolsList[key],on=choose(d,key),content=''
+let year=new Date().getFullYear()
+switch(key){
+case 'album':content=albumEditor();break
+case 'voice':content=voiceEditor();break
+case 'hug':content='<div class="hug">'+hugGraphic(false)+'</div>'+textField('hugNote','A few words for the hug (optional)','Saving you a seat next to me.',140);break
+case 'map':content=`<p class="hint">Use city names, nicknames or imaginary places. No GPS or exact addresses.</p>${textField('here','Your place','Chennai',40,true)}${textField('there','Their place','Somewhere under the same moon',40,true)}<div id="mapDemo">${routeArt(d)}</div>`;break
+case 'lights':content=`<div class="band" id="candles">${candleArt(!!d.firstLight,false,d)}</div><p>Leave a light on for ${esc(d.to)}. They can light the second candle and share the pair in a reply.</p><button class="mini" onclick="d.firstLight=true;this.textContent='Your candle is lit';document.getElementById('candles').innerHTML=candleArt(true,false,d)">${d.firstLight?'Your candle is lit':'Light my candle'}</button>`;break
+case 'notes':content='<p class="hint">Write just the ones you want. Only filled envelopes are included.</p>'+notes.map(([k,v])=>textField(k,'Open when '+v+'…','',300)).join('');break
+case 'midnight':content=`<p class="hint">The rest of the gift opens straight away. This extra note appears at midnight on December 25 in your friend’s local time. It’s a playful countdown, not a secure lock.</p><label>Christmas day<select onchange="d.year=this.value">${[year,year+1].map(y=>`<option ${Number(d.year)===y?'selected':''}>${y}</option>`).join('')}</select></label>${textField('eve','The midnight message','I wish I could be there this morning…',400)}`;d.year??=String(year);break
+case 'star':content=starArt()+textField('shared','A wish for the two of you','Next year, I hope we finally…')+'<p class="hint">They can add a wish to a return postcard. Their private Christmas wish stays separate.</p>';break
+case 'book':content='<p>Your friend can collect your letter, photos and their reply on a printable page. They choose whether to send the letter back with their reply. Audio stays in the original gift.</p>';break
+case 'react':content='<p>Your friend can send a small reply without finding the right words. They pick a reaction and share it themselves.</p><div class="band">♥ Thinking of you<br>✦ This made me smile<br>♡ Right here with you</div>';break
+case 'invite':content=togetherSettings();break
+}
+show(`<button class="link" onclick="workshop();focusTile('${key}')">‹ All touches</button><div class="narrowhead">${artIcon(key)}<h2>${title}</h2></div><div class="panelbody">${content}</div>
+<p role="alert" id="issue"></p><div class="row actionpair"><button class="mini" onclick="workshop();focusTile('${key}')">Back</button>${primary(on?'Save changes':'Add to gift',`applyTouch('${key}')`)}</div>
+${on?`<button class="link" onclick="enable('${key}',false);workshop()">Remove from gift</button>`:''}<p class="hint">Edits to added touches update your draft. Removing one keeps it out of the gift.</p>`,d.theme)
+if(key==='album')paintRoll()
+if(key==='map')app.querySelector('.panelbody').oninput=()=>document.getElementById('mapDemo').innerHTML=routeArt(d)
+if(key==='voice')voicePreview()
+}
+function problem(key){
+if(key==='album'&&!media.photos?.length&&!media.song)return 'Choose a photo or a song first.'
+if(key==='voice'&&!media.voice)return 'Record a greeting or choose an audio file first.'
+if(key==='map'&&(!d.here?.trim()||!d.there?.trim()))return 'Add both place names.'
+if(key==='notes'&&!notes.some(([k])=>d[k]?.trim()))return 'Write at least one note.'
+if(key==='lights'&&!d.firstLight)return 'Light your candle first.'
+if(key==='midnight'&&!d.eve?.trim())return 'Write your Christmas message.'
+if(key==='star'&&!d.shared?.trim())return 'Add a wish for your friend.'
+}
+function applyTouch(key){
+let issue=pending?'Please finish recording or wait for your media.':problem(key)
+if(issue){document.getElementById('issue').textContent=issue;return}
+enable(key);workshop();focusTile(key)
+}
+function ready(){
+let invalid=types.find(k=>choose(d,k)&&problem(k))
+let msg=pending?'Wait for your attachments.':!d.letter.trim()?'Write a letter first.':invalid?toolsList[invalid][0]+' · '+problem(invalid):''
+app.querySelector('[role=alert]').textContent=msg
+return !msg
+}
+function pack(x){
+let options=x.options??(x===d?'':('invite'+(x.miss?',notes':'')))
+let g={options:types.filter(k=>choose({options},k)).join(',')},simple=x.simple==='yes'||x.hideIntro===true
+for(let k of ['to','from','theme','letter'])g[k]=x[k]||''
+for(let k of ['memory','love','joke','ps'])g[k]=simple?'':x[k]||''
+g.simple=simple?'yes':''
+for(let [key,fields] of Object.entries({notes:notes.map(n=>n[0]),map:['here','there'],hug:['hugNote'],midnight:['year','eve'],star:['shared']})){
+if(choose(g,key))for(let k of fields)g[k]=x[k]||''
+}
+g.ritual=choose(g,'invite')&&/^[0-3]$/.test(x.ritual)?String(x.ritual):'0'
+g.time=choose(g,'invite')?stamp(x.when||x.time):''
+return g
+}
 function shuffle(){if(d.letter!==generate(d,version)&&!confirm('Replace your edits with another version?'))return;d.letter=generate(d,++version);edit()}
-function ready(){if(pending){app.querySelector("small").textContent="Please wait for your attachments.";return false}if(d.letter.trim())return true;app.querySelector('small').textContent='Write a letter first.';return false}
-function pack(x){let {to,letter,joke,ps,theme,love,memory,from='',miss='',ritual='0'}=x;return {to,letter,joke,ps,theme,love,memory,from,miss,ritual:/^[0-3]$/.test(ritual)?String(ritual):'0',time:stamp(x.when||x.time)}}
-function preview(){lit=false;if(ready()){playingMedia=selectedMedia();gift=pack(d);mode='preview';reveal(0)}}
-function demo(){playingMedia={};lit=false;gift=pack({...sample,letter:generate(sample)});mode='sample';reveal(0)}
+let companion='',litSecond=false,returnBook=false,signal=''
+function resetExchange(){lastVisit='';shareStar=shareMemory=shareLight=false;lit=false;answer='';rsvp='';companion='';litSecond=false;returnBook=false;signal=''}
+function preview(){if(!ready())return;resetExchange();playingMedia=selectedMedia();gift=pack(d);mode='preview';reveal(0)}
+function demo(){
+resetExchange();playingMedia={}
+let year=String(new Date().getFullYear())
+gift=pack({...sample,letter:generate(sample),options:'map,hug,lights,notes,star,midnight,book,invite,react',here:'Chennai',there:'Edinburgh',shared:'Next Christmas, let’s cook in the same kitchen again.',eve:'Save me a piece of Christmas cake. Merry Christmas, Potato!',year,low:'Get a blanket and call me. We don’t even have to talk.'})
+mode='sample';reveal(0)}
+function focusTile(k){
+let tile=app.querySelector('[data-tile="'+k+'"]')
+if(!tile)return
+tile.focus({preventScroll:true})
+if(tile.getBoundingClientRect().bottom>window.innerHeight-80)tile.scrollIntoView({block:'center'})
+}
+function backGift(){return '<div class="row"><button class="link" onclick="reveal(4)">Back to the gift</button></div>'}
 function reveal(i){
+if(i===0){stopSong();lastVisit=''}
 screen=()=>reveal(i)
 let g=gift,extra=mode==='preview'?'<button class="link" onclick="edit()">Return to editor</button>':mode==='sample'?'<button class="link" onclick="ask()">Create my own</button>':''
+let keys=types.filter(k=>choose(g,k))
 let views=[
-`<div class="label">Special delivery</div><h2>For <em>${esc(g.to)}</em></h2><button class="seal" aria-label="Break the seal" onclick="openLetter()">${art}</button><p>Someone made a little Christmas magic just for you.</p>${playingMedia.song?'<p class="small">♫ Includes music or a voice note. Use the sound button to pause.</p>':''}${primary('Open my surprise','openLetter()')}`,
-`<div class="label">North Pole friendship club</div><div class="heart">✦</div><h2>${g.joke?'Gold medal for…':'A memory worth keeping'}</h2><div class="token">${g.joke?esc(g.joke):'I’ll never forget the time we '+esc(end(g.memory))}</div><p>${g.joke?'Awarded to '+esc(g.to)+' by unanimous vote.':'Some moments belong in a snow globe.'}</p>${playingMedia.why?'<p>♫ '+esc(playingMedia.why)+'</p>':''}<small id="soundNotice"></small>${playingMedia.photo?primary('See our photo','memoryPage()'):primary('One more thing','reveal(2)')}`,
+`<div class="label">Special delivery</div><h2>For <em>${esc(g.to)}</em></h2><button class="seal" aria-label="Break the seal" onclick="openLetter()">${art}</button><p>Someone made a little Christmas magic just for you.</p>${playingMedia.song?'<label class="tick"><input id="startSound" type="checkbox">Play their song when I open the envelope</label>':''}${primary('Open my surprise','openLetter()')}${g.simple!=='yes'?'<button class="link" onclick="stopSong();reveal(3)">Go straight to the letter</button>':''}`,
+`<div class="label">North Pole friendship club</div><div class="heart">✦</div><h2>${g.joke?'Gold medal for…':'A memory worth keeping'}</h2><div class="token">${g.joke?esc(g.joke):'I’ll never forget the time we '+esc(end(g.memory))}</div><p>${g.joke?'Awarded to '+esc(g.to)+' by unanimous vote.':'Some moments belong in a snow globe.'}</p><small id="soundNotice"></small>${primary('One more thing','reveal(2)')}`,
 `<div class="label">A little reminder</div><div class="heart">♥</div><h2>I love that <em>${esc(end(g.love))}</em></h2>${primary('Read my letter','reveal(3)')}`,
-`<div class="label">Christmas post</div><p class="letter">${esc(g.letter)}</p><div class="row"><button onclick="window.print()">Print / Save PDF</button>${primary(g.ps?'Read the P.S.':'One last wish','reveal(4)')}</div>`,
-`<div class="heart">♥</div><h2>Merry Christmas,<br><em>${esc(g.to)}!</em></h2><p>${g.ps?'P.S. '+esc(g.ps):'I’m so glad we met.'}</p>${g.from?primary('Christmas together','together()'):''}${mode==='gift'?primary('A wish just for you','makeWish()'):' '}${primary('Open again','reveal(0)')}${mode==='gift'?'<button class="link" onclick="home()">Write a letter back</button>':''}`]
-show(views[i]+extra,g.theme)}
-
+`<div class="label">Christmas post</div><p class="letter">${esc(g.letter)}</p><div class="row"><button onclick="window.print()">Print / Save PDF</button>${primary(g.ps?'Read the P.S.':keys.length?'Unwrap the extras':'One last wish','reveal(4)')}</div>`,
+`<div class="heart">♥</div><h2>Merry Christmas,<br><em>${esc(g.to)}!</em></h2><p>${g.ps?'P.S. '+esc(g.ps):'I’m so glad we met.'}</p>
+${keys.length?`<div class="label">For you to explore</div><p class="hint">Open whatever feels right, whenever you like.</p>${menu(keys)}`:''}
+${mode==='gift'&&keys.some(k=>['book','invite','star','lights','hug'].includes(k))?primary('Send a postcard back','postcard()'):''}
+${mode==='gift'?'<button class="link" onclick="makeWish()">A wish just for you</button>':''}
+<div class="row"><button class="link" onclick="reveal(0)">Open again</button>${mode==='gift'?'<button class="link" onclick="home()">Write a letter back</button>':''}</div>`]
+show(views[i]+extra,g.theme)
+if(i===4&&keys.length){app.querySelector('.card').classList.add('wide');if(lastVisit)focusTile(lastVisit)}
+}
+function routeArt(g){
+return `<div class="sky"><svg viewBox="0 0 360 132" aria-hidden="true"><path d="M54 110Q180-45 306 110" fill="none" stroke="#ffcf72" stroke-width="2.4" class="trail"/><use href="#heart" transform="translate(180 32) scale(.67)" fill="#ff876a"/>
+${[54,306].map(x=>`<g transform="translate(${x} 109)"><circle r="19" fill="#ffda7f" opacity=".19"/><circle r="9" fill="#ffe6aa"/><circle r="4" fill="#a33531"/></g>`).join('')}</svg>
+<div class="row"><b>${esc(g.here||'Here')}</b><b>${esc(g.there||'There')}</b></div></div>`}
+function starArt(){
+return `<div class="sky"><svg viewBox="0 0 340 110" aria-hidden="true"><g fill="#ffe5a1" style="filter:drop-shadow(0 0 14px #ffbd68)"><path d="M170 3L185 38 225 42 195 68 203 105 170 85 137 105 145 68 115 42 155 38Z"/><use href="#star" transform="translate(74 68) scale(.65)"/><use href="#star" transform="translate(262 30) scale(.84)"/></g></svg></div>`}
+function candleArt(a,b,names=gift){
+return `<div class="sky"><svg viewBox="0 0 340 180" role="img" aria-label="${Number(a)+Number(b)} candles lit">
+<ellipse cx="170" cy="161" rx="146" ry="12" fill="#182938"/>
+${[a,b].map((on,i)=>`<g transform="translate(${i?226:114} 0)">
+${on?'<circle cx="0" cy="51" r="47" fill="#faba4b" opacity=".16"/><g class="flame"><path fill="#ffc05d" d="M0 68Q-26 63 0 18Q26 63 0 68"/><path fill="#fff6cf" d="M0 67Q-12 61 1 39Q12 63 0 67"/></g>':''}
+<path d="M0 65v16" stroke="#392b29" stroke-width="4"/><rect x="-30" y="76" width="60" height="84" rx="6" fill="${i?'#cf5551':'#ffddb2'}"/><ellipse cy="77" rx="30" ry="6" fill="#fff5d7"/><use href="#star" transform="translate(0 119) scale(.7)"/></g>`).join('')}</svg><div class="row"><b>${esc(names.from)}</b><b>${esc(names.to)}</b></div></div>`}
+function hugGraphic(sent){
+return `<svg viewBox="0 0 150 115" aria-hidden="true"><g class="squeeze"><use href="#heart" transform="translate(49 62) rotate(-15) scale(2.35)" fill="#da6851"/></g><g transform="translate(150 0) scale(-1 1)"><g class="squeeze"><use href="#heart" transform="translate(49 62) rotate(-15) scale(2.35)" fill="#ba3940"/></g></g>
+<path d="M35 63q8 20 38 8M115 63q-8 20-38 8" fill="none" stroke="#fff5d7" stroke-width="6" stroke-linecap="round"/>
+${sent?'<use href="#star" x="75" y="10"/>':''}</svg>`}
+function visit(k){
+if(!choose(gift,k))return
+lastVisit=k
+if(k==='invite')return together()
+if(k==='album')return memoryPage()
+if(k==='book')return scrapbook()
+screen=()=>visit(k)
+let g=gift,real=mode==='gift',body=''
+let post=real?primary('Add to a postcard','postcard()'):'<p class="hint">Your friend can reply in the finished gift.</p>'
+switch(k){
+case 'hug':body=`<p>Hold the hearts or tap once for a hug from ${esc(g.from)}.</p><button class="hug" aria-label="Receive a hug" id="hug">${hugGraphic(false)}</button><p aria-live="polite" class="letter" id="hugText"></p>${real?primary('Hug back','quickReply(0)'):''}`;break
+case 'map':body=routeArt(g)+'<p>Two places, one little corner of Christmas.</p>';break
+case 'lights':body=candleArt(true,litSecond)+(litSecond?'<p>Both candles are glowing. Send this moment back if you’d like.</p>'+post:primary('Light my candle',"litSecond=true;visit('lights')"));break
+case 'notes':body=notes.filter(([n])=>g[n]).map(([n,v])=>`<details class="noteEnvelope"><summary>When ${v}…</summary><p>${esc(g[n])}</p></details>`).join('');break
+case 'midnight':body='<div id="timebox"></div>';break
+case 'star':body=starArt()+`<p class="letter">${esc(g.shared)}<br>— ${esc(g.from)}</p>${real?`<label>Your shared wish (optional)<textarea maxlength="260" oninput="companion=this.value">${esc(companion)}</textarea></label><p class="hint">Separate from your private wish. Choose whether to include this on your postcard.</p>`:''}${post}`;break
+case 'voice':body=`<p>A few words from ${esc(g.from)}. Listen when you’re ready.</p><audio aria-label="Personal voice note" controls></audio>`;break
+case 'react':body=`<p>No need to write anything. Pick a reply and share it if you like.</p><div class="choices">${signals.map((s,i)=>`<button ${real?'':'disabled'} onclick="quickReply(${i})">${s}</button>`).join('')}</div>${real?'':'<p class="hint">Replies are available in the finished gift.</p>'}`;break
+}
+show(`<div class="label">A gift from ${esc(g.from)}</div><h2>${toolsList[k][0]}</h2>${body}${backGift()}`,g.theme)
+if(k==='voice'){let a=app.querySelector('audio');a.src=playingMedia.voice;a.onplay=()=>{if(timer)bells(document.querySelector('.sound'));song.pause()}}
+if(k==='hug'){
+let btn=document.getElementById('hug')
+function squeeze(){btn.classList.add('sent');btn.innerHTML=hugGraphic(true);document.getElementById('hugText').textContent=g.hugNote||'Imagine me squeezing you tight. I’m right here.'}
+btn.onpointerdown=()=>holdTimer=setTimeout(squeeze,550)
+btn.onpointercancel=btn.onpointerup=()=>clearTimeout(holdTimer);btn.onclick=squeeze
+}
+if(k==='midnight'){
+let box=document.getElementById('timebox'),target=new Date(Number(g.year),11,25)
+function tick(){
+let s=Math.ceil((target-Date.now())/1000)
+if(s<=0){clearInterval(clockTimer);box.innerHTML=`<div class="label">Christmas morning</div><p class="letter">${esc(g.eve)}</p>`;return}
+box.innerHTML=`<div class="sky"><div class="clockgrid">${[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].map((n,i)=>`<span>${String(n).padStart(2,'0')}<small>${['days','hours','min','sec'][i]}</small></span>`).join('')}</div></div><p>Come back at midnight on December 25, ${esc(g.year)} in your local time.</p>`
+}
+clockTimer=setInterval(tick,1000);tick()
+if(mode==='preview')box.insertAdjacentHTML('afterend',`<details class="extra"><summary>Preview unlocked note</summary><p>${esc(g.eve)}</p></details>`)
+}
+}
 function makeWish(){
 if(mode!=='gift')return
 screen=makeWish
@@ -232,13 +535,13 @@ const ideas=['Make something warm, call each other and take the first sip togeth
 const stamp=t=>Number.isFinite(Date.parse(t))?new Date(t).toISOString():''
 const localTime=t=>stamp(t)?new Date(t).toLocaleString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}):''
 function togetherSettings(){
-return `<details class="extra" ${d.type==='Long-distance friends'?'open':''}><summary>Christmas together, miles apart</summary>
+return `<div>
 <p>Invite them to a little Christmas tradition. They can send you a postcard back.</p>
 <label>Our tradition<select onchange="d.ritual=this.value;document.getElementById('idea').textContent=ideas[this.selectedIndex]">${rituals.map((r,i)=>`<option value="${i}" ${+d.ritual===i?'selected':''}>${r}</option>`).join('')}</select></label>
 <p id="idea">${ideas[d.ritual||0]}</p>
 <label>Suggest a time in your time zone (optional)<input type="datetime-local" value="${esc(d.when)}" onchange="d.when=this.value"></label>
 <p>They’ll see it in their local time. Arrange the call yourselves.</p>
-<label>Open when you miss me (optional)<textarea maxlength="300" rows="3" placeholder="Play our road trip song. I’ll be singing the wrong words with you." oninput="d.miss=this.value">${esc(d.miss)}</textarea></label></details>`}
+</div>`}
 function village(lit){
 return `<svg viewBox="0 0 480 185" width="100%" style="border-radius:18px;background:linear-gradient(#112943,#496787)" role="img" aria-label="Two snowy cottages with ${lit?'both windows glowing':'one window glowing'}">
 <circle cx="391" cy="40" r="22" fill="#ffe6ad"/><circle cx="383" cy="33" r="21" fill="#1d3753"/>
@@ -249,7 +552,7 @@ ${[14,155,191,311,461].map((x,i)=>`<use href="#pine" fill="#113f40" transform="t
 <use href="#heart" transform="translate(240 32) scale(.72)" fill="${lit?'#ff705a':'#fff1c3'}"/>
 ${[90,390].map((x,i)=>`<g transform="translate(${x} 118)"><path d="M-42 40V-12L0-51 42-12V40Z" fill="${i?'#287468':'#ad4340'}"/><path d="M-50-8L0-56 50-8" stroke="#fffaf0" stroke-width="10" stroke-linejoin="round" fill="none"/><rect x="-17" y="-11" width="34" height="34" rx="3" fill="${i&&!lit?'#193347':'#ffde81'}" style="filter:drop-shadow(0 0 ${i&&!lit?0:10}px #ffc263)"/><path d="M0-11V23M-17 6H17" stroke="#704532" stroke-width="3"/></g>`).join('')}
 <path d="M0 155Q120 138 220 162T480 146V185H0" fill="#fffdf7"/></svg>`}
-let answer='',rsvp='',lit=false
+let answer='',rsvp='',lit=false,lastVisit=''
 function invitation(g){
 let k=rituals[g.ritual]?g.ritual:0
 return `<div class="token"><b>${rituals[k]}</b><p class="small">${ideas[k]}</p>${g.time?`<strong>${esc(localTime(g.time))}</strong><br><small>Your local time</small><div class="row"><button class="link" onclick="calendar()">Save to calendar</button></div>`:''}</div>`
@@ -259,7 +562,6 @@ screen=together
 let g=gift
 show(`<div class="label">Two windows, one Christmas</div><h2>${esc(g.from)} <em>&amp;</em> ${esc(g.to)}</h2>${village(lit)}
 ${lit?`<p>Both lights are on. Here’s a little time you can set aside for each other.</p>${invitation(g)}
-${g.miss?`<details class="extra"><summary>Open when you miss me ♥</summary><p class="letter">${esc(g.miss)}</p></details>`:''}
 ${mode==='gift'?primary('Send a postcard back','postcard()'):'<p class="small">Your friend can add their own memory and send you a postcard back.</p>'}`:primary('Light the other window','lit=true;together()')}
 <button class="link" onclick="reveal(4)">Back to the gift</button>`,g.theme)}
 function calendar(){
@@ -269,25 +571,70 @@ const data=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Dear December//Christmas/
 saveFile(data,'text/calendar','Christmas-together.ics')}
 function saveFile(data,type,name){
 let a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(new Blob([data],{type}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
-function postcard(){
-screen=postcard
+const signals=['A hug for you','Thinking of you','This made me smile','Right here with you']
+let shareStar=false,shareLight=false,shareMemory=false
+function scrapbook(){
+screen=scrapbook
 let g=gift
-show(`<div class="label">Return post</div><h2>Dear <em>${esc(g.from)},</em></h2><p>“I’ll never forget the time we ${esc(end(g.memory))}”</p>
-<form><label>What do you remember? Or say what you miss most.<textarea required maxlength="640" rows="5" oninput="answer=this.value;this.setCustomValidity('')">${esc(answer)}</textarea></label>
-<label>${rituals[g.ritual]} · ${esc(localTime(g.time))}<select onchange="rsvp=this.value">${['Let’s do it!','Let’s find another time','Sending a hug for now'].map(v=>`<option ${v===rsvp?'selected':''}>${v}</option>`).join('')}</select></label>
-<p class="small">Your card includes both names, the shared memory, the invitation and your response. Your private wish stays out.</p>
-<button class="primary">Preview postcard</button></form><button class="link" onclick="together()">Back</button>`,g.theme)
-app.querySelector('form').onsubmit=e=>{e.preventDefault();if(!answer.trim()){let f=e.target.querySelector('textarea');f.setCustomValidity('Add a few words first.');f.reportValidity();return}rsvp=e.target.querySelector('select').value;returnCard({...g,answer,rsvp},true)}}
+show(`<div class="label">Our scrapbook</div><h2>${esc(g.from)} <em>&amp;</em> ${esc(g.to)}</h2>${village(true)}
+<div class="bookpage"><h3>From ${esc(g.from)}</h3><p class="letter">${esc(g.letter)}</p></div>
+${(playingMedia.photos||[]).map((p,i)=>`<div class="bookpage"><figure class="photoStage"><img alt="Memory ${i+1}"><figcaption>${esc(p.caption)}</figcaption></figure></div>`).join('')}
+${g.shared?`<div class="bookpage"><h3>Our wishing star</h3><p>${esc(g.shared)}</p>${shareStar?`<p>${esc(companion)}</p>`:''}</div>`:''}
+${answer.trim()?`<div class="bookpage"><h3>From ${esc(g.to)}</h3><p class="letter">${esc(answer)}</p></div>`:''}
+<div class="noprint">${mode==='gift'?primary(answer?'Edit my reply':'Add my reply','postcard()'):''}
+<button class="mini" onclick="window.print()">Print / Save PDF</button>${backGift()}</div>`,g.theme)
+app.querySelectorAll('.photoStage img').forEach((el,i)=>el.src=playingMedia.photos[i].src)
+}
+function tickBox(key,label,on){
+return `<label class="tick"><input type="checkbox" onchange="${key}=this.checked"${checked(on)}>${label}</label>`}
+function postcard(){
+screen=postcard;signal=''
+let g=gift
+show(`<div class="label">Return post</div><h2>Dear <em>${esc(g.from)},</em></h2>
+<form><label>Your message (optional)<textarea maxlength="1600" rows="5" placeholder="My side of the story…" oninput="answer=this.value">${esc(answer)}</textarea></label>
+${choose(g,'invite')?`<label>${rituals[g.ritual]} ${esc(localTime(g.time))}<select onchange="rsvp=this.value"><option value="">Skip invitation reply</option>${['Let’s do it!','Let’s find another time','Sending a hug for now'].map(v=>`<option ${v===rsvp?'selected':''}>${v}</option>`).join('')}</select></label>`:''}
+${choose(g,'star')?`<label>Your shared wish<textarea maxlength="260" oninput="companion=this.value">${esc(companion)}</textarea></label>${tickBox('shareStar','Include both wishes from the wishing star',shareStar)}`:''}
+${litSecond?tickBox('shareLight','Show our two lit candles',shareLight):''}
+${g.memory?tickBox('shareMemory','Include their favorite memory',shareMemory):''}
+${choose(g,'book')?tickBox('returnBook','Include their original letter as a printable scrapbook',returnBook):''}
+<p class="hint">Only the message and choices above go into your postcard, along with your names. Photos, recordings and your private wish stay out.</p>
+<p role="alert"></p><button class="primary">Preview postcard</button></form>
+${choose(g,'book')?'<button class="link" onclick="scrapbook()">View my scrapbook</button>':''}${backGift()}`,g.theme)
+app.querySelector('form').onsubmit=e=>{
+e.preventDefault()
+let data=makeReply()
+if(shareStar&&!companion.trim()){app.querySelector('[role=alert]').textContent='Write a shared wish or uncheck the wishing star.';return}
+if(!data.answer&&!data.rsvp&&!data.mine&&!data.candles&&!data.memory&&!data.original){app.querySelector('[role=alert]').textContent='Choose a little something to send.';return}
+returnCard(data,true)}
+}
+function quickReply(i){signal=signals[i];returnCard(makeReply(),true)}
+function makeReply(){
+let {from,to,theme,ritual,time,memory,letter,shared}=gift
+let reply={from,to,theme,kind:'reply'}
+if(signal)return {...reply,signal}
+reply.answer=answer.trim()
+if(rsvp)Object.assign(reply,{ritual,time,rsvp})
+if(shareMemory&&memory)reply.memory=memory
+if(shareStar&&shared&&companion.trim())Object.assign(reply,{shared,mine:companion.trim()})
+if(shareLight&&litSecond)reply.candles='yes'
+if(returnBook&&choose(gift,'book'))reply.original=letter
+return reply}
 function returnCard(g,previewing=false){
 screen=()=>returnCard(g,previewing)
-show(`<div class="label">Return post</div><h2>For <em>${esc(g.from)}</em></h2>${village(true)}<p class="letter"><b>${esc(g.from)}</b><br>I’ll never forget the time we ${esc(end(g.memory))}</p><p class="letter"><b>${esc(g.to)}</b><br>${esc(g.answer)}</p><div class="token">${rituals[g.ritual]}<br>${esc(localTime(g.time))}<br><em>${esc(g.rsvp)}</em></div>
-${previewing?primary('Prepare to share','shareReply()')+'<button class="link" onclick="postcard()">Edit postcard</button>':'<div class="row"><button onclick="window.print()">Print / Save PDF</button><button onclick="home()">Write a new letter</button></div>'}`,g.theme)}
+show(`<div class="label">${g.original?'Our scrapbook':'Return post'}</div><h2>For <em>${esc(g.from)}</em></h2>
+${g.signal?`<div class="hug sent">${hugGraphic(true)}</div><h3>${esc(g.signal)}</h3><p>From ${esc(g.to)}</p>`:g.candles?candleArt(true,true,g):village(true)}
+${g.original?`<div class="bookpage"><h3>From ${esc(g.from)}</h3><p class="letter">${esc(g.original)}</p></div>`:''}
+${g.memory?`<p class="letter"><b>${esc(g.from)}</b><br>I’ll never forget the time we ${esc(end(g.memory))}</p>`:''}
+${g.answer?`<p class="letter"><b>${esc(g.to)}</b><br>${esc(g.answer)}</p>`:''}
+${g.mine?`<div class="bookpage">${starArt()}<h3>Our wishes</h3><p><b>${esc(g.from)}</b><br>${esc(g.shared)}</p><p><b>${esc(g.to)}</b><br>${esc(g.mine)}</p></div>`:''}
+${g.rsvp?`<div class="token">${rituals[g.ritual]}<br>${esc(localTime(g.time))}<br><em>${esc(g.rsvp)}</em></div>`:''}
+${previewing?`<p class="hint">Nothing has been sent yet.</p>${primary('Prepare to share','shareReply()')}${g.signal?backGift():'<button class="link" onclick="postcard()">Edit postcard</button>'}`:'<div class="row"><button onclick="window.print()">Print / Save PDF</button><button onclick="home()">Write a new letter</button></div>'}`,g.theme)}
 async function shareReply(){
 screen=shareReply
-let {from,to,theme,memory,time,ritual}=gift
-payload=await encode({from,to,theme,memory,time,ritual,answer,rsvp,kind:'reply'})
+let {from,theme}=gift
+payload=await encode(makeReply())
 url=location.href.split('#')[0]+'#gift='+payload
-show(`<div class="label">Return post</div><h2>Ready for ${esc(from)}</h2><p>Send the postcard yourself. Nothing has been sent yet.</p>${publicSite()?`<input aria-label="Postcard link" readonly value="${esc(url)}">${primary('Copy postcard link','copyGift()')}<div role="status"></div>`:''}<button class="mini" onclick="downloadGift(true)">Download postcard (.html)</button><p class="small">Anyone with a copy can read your postcard.</p><button class="link" onclick="postcard()">Back</button>`,theme);if(publicSite())addShareButton(app.querySelector("[role=status]"),url,"postcard")}
+show(`<div class="label">Return post</div><h2>Ready for ${esc(from)}</h2><p>Send the postcard yourself. Nothing has been sent yet.</p>${publicSite()?`<input aria-label="Postcard link" readonly value="${esc(url)}">${primary('Copy postcard link','copyGift()')}<div role="status"></div>`:''}<button class="mini" onclick="downloadGift(true)">Download postcard (.html)</button><p class="small">Anyone with a copy can read your postcard.</p><button class="link" onclick="${signal?'reveal(4)':'postcard()'}">Back</button>`,theme);if(publicSite())addShareButton(app.querySelector("[role=status]"),url,"postcard")}
 function publicSite(){return /^https?:$/.test(location.protocol)&&!['localhost','127.0.0.1','[::1]'].includes(location.hostname)}
 
 let payload,url
@@ -304,20 +651,22 @@ s=parcel.letter;attachments=parcel.attachments
 if(typeof s!=='string')throw Error()
 }
 playingMedia=checkMedia(attachments)
-if(s.length>30000)throw Error()
+if(s.length>58000)throw Error()
 let bytes=Uint8Array.from(atob(s.slice(1).replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))
 let stream=new Blob([bytes]).stream()
 if(s[0]==='z')stream=stream.pipeThrough(new DecompressionStream('gzip'))
 let reader=stream.getReader(),out=[]
-while(true){let {done,value}=await reader.read();if(done)break;if(out.length+value.length>22000){reader.cancel();throw Error()}out.push(...value)}
+while(true){let {done,value}=await reader.read();if(done)break;if(out.length+value.length>41000){reader.cancel();throw Error()}out.push(...value)}
 let raw=JSON.parse(new TextDecoder().decode(new Uint8Array(out)))
 if(Object.values(raw).some(v=>typeof v!=='string'))throw Error()
-lit=false;answer=rsvp=''
+resetExchange()
 if(raw.kind==='reply'){
-if(!raw.answer||!raw.to||!raw.from||!raw.memory||!(/^[0-3]$/.test(raw.ritual)))throw Error()
+if(!raw.to||!raw.from||(raw.rsvp&&!/^[0-3]$/.test(raw.ritual)))throw Error()
 return returnCard(raw)}
 let g=pack(raw)
-if(!g.to||!g.letter||!g.memory||!g.love||Object.values(g).some(v=>typeof v!=='string'))throw Error()
+if(playingMedia.photos?.length||playingMedia.song)g.options+=',album'
+if(playingMedia.voice)g.options+=',voice'
+if(!g.to||!g.letter||Object.values(g).some(v=>typeof v!=='string'))throw Error()
 gift=g;mode='gift';reveal(0)
 }catch{screen=home;show('<h2>This letter couldn’t open</h2><p>Check your connection for online gifts, or ask your friend for the complete offline file.</p>'+primary('Home','home()'))}}
 async function wrap(){
@@ -325,7 +674,7 @@ if(!ready())return
 payload=await encode(pack(d));url=location.href.split('#')[0]+'#gift='+payload
 let local=location.protocol==='file:'||['localhost','127.0.0.1','[::1]'].includes(location.hostname)
 screen=wrap
-show(`<div class="label">Ready to send</div><h2>For <em>${esc(d.to)}</em>, with love</h2>${sharingOptions()}<p class="small">Anyone with the file or link can open the gift and bonus note. Your friend’s own wish is never saved or sent back. It includes your memory, appreciation, award and secret note alongside your edited letter, invitation and any “miss me” note. Keep a copy before closing this page.</p><button class="link" onclick="edit()">Edit letter</button>`,d.theme);if(publicSite()&&!media.song&&!media.photo)addShareButton(app.querySelector("[role=status]"),url,"gift")}
+show(`<div class="label">Ready to send</div><h2>For <em>${esc(d.to)}</em>, with love</h2>${sharingOptions()}<p class="small">Anyone with the file or link can open the gift and bonus note. Your friend’s own wish is never saved or sent back. Your letter${d.simple==='yes'||d.hideIntro?'':', guided cards'}${d.options?' and selected touches':''} will be included. Keep a copy before closing this page.</p><button class="link" onclick="edit()">Edit letter</button>`,d.theme);if(publicSite()&&!hasMedia())addShareButton(app.querySelector("[role=status]"),url,"gift")}
 function addShareButton(container,link,title){
 if(!navigator.share||!container||!link)return
 const share=document.createElement('button')
@@ -351,6 +700,7 @@ let media={},playingMedia={},pending=0,uploading=false
 const song=new Audio()
 song.volume=.48
 function songState(){
+let control=document.getElementById('soundtrack');if(control)control.textContent=song.paused?'Play song':'Pause song'
 const active=!song.paused||!!timer
 icon(active)
 let b=document.querySelector('.sound')
@@ -364,78 +714,210 @@ song.pause();song.removeAttribute('src');song.load();songState()}
 function playSong(){
 song.play().catch(()=>{if(song.getAttribute('src')){songState();let note=app.querySelector('#soundNotice');if(note)note.textContent='Tap the sound button to try playing the song.'}})}
 function music(b){
+app.querySelectorAll('audio').forEach(a=>a.pause())
 if(song.getAttribute('src')){if(song.paused)playSong();else song.pause()}
 else{bells(b);songState()}}
 function openLetter(){
-if(playingMedia.song){stopSong();song.src=playingMedia.song;playSong()}
-reveal(1)}
-function mediaFields(){
-return `<details class="extra" open><summary>Our photo &amp; soundtrack</summary>
-<p>Choose a snapshot and a song or voice note you have permission to share. They’ll hear it when they open the envelope.</p>
-<label>Favorite photo · up to 12 MB<input type="file" accept="image/jpeg,image/png,image/webp" onchange="attach(this,'photo')"></label>
-<div id="photoBox"></div>
-<label>What was happening that day?<input maxlength="160" value="${esc(media.caption)}" oninput="media.caption=this.value" placeholder="Our first Christmas away from home"></label>
-<label>Song or voice note · MP3 up to 6 MB<input type="file" accept=".mp3,audio/mpeg" onchange="attach(this,'song')"></label>
-<div id="songBox"></div>
-<label>Why this song or recording?<input maxlength="160" value="${esc(media.why)}" oninput="media.why=this.value" placeholder="We sang this the whole way home."></label>
-<div id="mediaStatus" role="status"></div></details>`}
-function paintMedia(){
-for(let key of ['photo','song']){
-let el=document.getElementById(key+'Box')
-if(!el)continue
-el.replaceChildren()
-if(!media[key])continue
-let item=document.createElement(key==='photo'?'img':'audio')
-item.src=media[key];item.controls=true;item.alt='Our favorite memory';item.className='attachment'
-let remove=document.createElement('button');remove.className='link';remove.textContent='Remove '+key
-remove.onclick=()=>{delete media[key];paintMedia()}
-el.append(item,remove)
-}}
+if(playingMedia.song&&document.getElementById('startSound')?.checked){stopSong();song.src=playingMedia.song;playSong()}
+reveal(gift.simple==='yes'?3:1)}
 function dataURL(file){return new Promise((ok,no)=>{let reader=new FileReader();reader.onload=()=>ok(reader.result);reader.onerror=no;reader.readAsDataURL(file)})}
-async function attach(input,key){
-let file=input.files[0];if(!file)return
-let status=document.getElementById('mediaStatus'),draft=media
-input.value='';input.disabled=true;pending++;status.textContent='Preparing your '+key+'…'
-try{
-if(!file.size||file.size>(key==='photo'?12:6)*1000000)throw Error()
-let value
-if(key==='photo'){
-if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error()
-let img=await createImageBitmap(file),scale=Math.min(1,1280/Math.max(img.width,img.height)),c=document.createElement('canvas')
-c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale))
-let ctx=c.getContext('2d');ctx.fillStyle='#fff9eb';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);img.close()
-value=c.toDataURL('image/jpeg',.82)
-if(value.length>2500000)throw Error()
-}else{
-if(!/\.mp3$/i.test(file.name))throw Error()
-value=await dataURL(new Blob([file],{type:'audio/mpeg'}))
-await new Promise((resolve,reject)=>{let a=new Audio();a.onloadedmetadata=resolve;a.onerror=reject;a.src=value})
+/* Local media. No microphone request until the Record button is tapped. */
+let recording=null,slideTimer,clockTimer,holdTimer
+function leaveView(){
+clearInterval(slideTimer);clearInterval(clockTimer);clearTimeout(holdTimer)
+if(recording)stopRecording(true)
+app.querySelectorAll('audio').forEach(a=>a.pause())
 }
-draft[key]=value;paintMedia();status.textContent='Added to your draft.'
-}catch{status.textContent=key==='photo'?'Choose a smaller JPEG, PNG or WebP photo.':'Choose a playable MP3 up to 6 MB.'}
-finally{pending--;input.disabled=false}}
+function albumEditor(){
+return `<p class="hint">Choose up to six photos or just a song. Add only things you have permission to share.</p>
+<label class="filepick">Add photos · up to 12 MB each<input type="file" multiple accept="image/jpeg,image/png,image/webp" onchange="addPhotos(this)"></label>
+<p id="photoStatus" role="status" class="hint"></p>
+<div id="roll"></div><hr>
+<label class="filepick">Song · MP3 up to 6 MB<input type="file" accept=".mp3,audio/mpeg" onchange="audioFile(this,'song')"></label><div id="songPreview"></div>
+${textField('why','Why this song? (optional)','Our bus ride playlist…',160,true)}`}
+function voiceEditor(){
+return `<p class="hint">A little hello or an inside joke. Recording starts only after you tap Record and allow the microphone. Listen back before adding it.</p>
+<div class="band"><div class="row"><button class="mini" id="record" onclick="startRecording()">Record</button><button class="mini" disabled id="stop" onclick="stopRecording()">Stop</button></div>
+<p class="hint recording" id="recordTime">Up to 45 seconds</p><div role="status" id="micStatus"></div></div>
+<div id="voicePreview"></div>
+<label class="filepick">Or choose a voice note · up to 2 MB<input type="file" accept="audio/mpeg,audio/mp4,audio/wav,audio/webm,audio/ogg,.m4a" onchange="audioFile(this,'voice')"></label>`}
+function previewAudio(key){
+let box=document.getElementById(key+'Preview')
+if(!box)return
+box.replaceChildren()
+if(!media[key])return
+let player=document.createElement('audio')
+player.controls=true;player.src=media[key]
+let b=document.createElement('button');b.className='link';b.textContent=key==='song'?'Remove song':'Delete recording'
+b.onclick=()=>{player.pause();delete media[key];previewAudio(key)}
+box.append(player,b)
+}
+function voicePreview(){previewAudio('voice')}
+async function audioFile(input,key){
+let file=input.files[0];input.value=''
+if(!file)return
+if(pending){document.getElementById('issue').textContent='Please wait for the current attachment to finish.';return}
+pending++;let issue=document.getElementById('issue'),draft=media
+issue.textContent='Preparing audio…'
+try{
+if(key==='song'){
+if(!/\.mp3$/i.test(file.name)||file.size>6000000)throw Error()
+let value=await dataURL(new Blob([file],{type:'audio/mpeg'}))
+await new Promise((ok,no)=>{let a=new Audio();a.onloadedmetadata=ok;a.onerror=no;a.src=value})
+draft.song=value
+}else{
+if(file.size>2000000)throw Error()
+draft.voice=await voiceWave(file)
+}
+issue.textContent='';previewAudio(key)
+}catch{issue.textContent=key==='song'?'Choose a playable MP3 under 6 MB.':'Choose a playable voice clip up to 45 seconds and 2 MB.'}
+finally{pending--}
+}
+async function photoFile(file){
+if(!['image/jpeg','image/png','image/webp'].includes(file.type)||!file.size||file.size>12000000)throw Error()
+let img=new Image(),src=URL.createObjectURL(file)
+try{
+img.src=src;await img.decode()
+let canvas=document.createElement('canvas')
+for(let side of [1320,1024,800,600]){
+let ratio=Math.min(1,side/Math.max(img.naturalWidth,img.naturalHeight))
+canvas.width=Math.max(1,Math.round(img.naturalWidth*ratio));canvas.height=Math.max(1,Math.round(img.naturalHeight*ratio))
+let ctx=canvas.getContext('2d');ctx.fillStyle='#fff9eb';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height)
+let value=canvas.toDataURL('image/jpeg',.79)
+if(value.startsWith('data:image/jpeg;base64,')&&value.length<330000)return value
+}
+throw Error()
+}finally{URL.revokeObjectURL(src)}
+}
+async function addPhotos(el){
+if(pending){document.getElementById('issue').textContent='Please wait for the current attachment to finish.';el.value='';return}
+let files=Array.from(el.files),status=document.getElementById('photoStatus')
+el.value='';pending++;let photos=media.photos??=[],skipped=0
+try{
+for(let f of files){
+if(photos.length>=6){skipped++;continue}
+status.textContent='Preparing photos…'
+try{photos.push({src:await photoFile(f),caption:''})}catch{skipped++}
+}
+paintRoll()
+status.textContent=photos.length+' of 6 photos'+(skipped?' · '+skipped+' skipped. Use JPEG, PNG or WebP under 12 MB.':'')
+}finally{pending--}
+}
+function paintRoll(){
+let holder=document.getElementById('roll')
+if(!holder)return
+let rows=media.photos||[]
+holder.innerHTML=rows.map((p,i)=>`<div class="rollitem"><img alt="Memory ${i+1}"><div>
+<label>Caption ${i+1}<input maxlength="160" placeholder="A day to remember" value="${esc(p.caption)}" oninput="media.photos[${i}].caption=this.value"></label>
+<div class="row">${i?`<button class="smallbtn" aria-label="Move earlier" onclick="shiftPhoto(${i},-1)">↑</button>`:''}${i<rows.length-1?`<button class="smallbtn" aria-label="Move later" onclick="shiftPhoto(${i},1)">↓</button>`:''}
+<button class="link" onclick="media.photos.splice(${i},1);paintRoll()">Remove</button></div></div></div>`).join('')
+holder.querySelectorAll('img').forEach((el,i)=>el.src=rows[i].src)
+previewAudio('song')
+}
+function shiftPhoto(i,by){let photos=media.photos;photos.splice(i+by,0,photos.splice(i,1)[0]);paintRoll()}
+/* Normalize short voice clips to mono PCM for cross-browser playback. */
+async function voiceWave(blob){
+let rate=16000,ctx=new OfflineAudioContext(1,1,rate)
+let decoded=await ctx.decodeAudioData(await blob.arrayBuffer())
+if(decoded.duration>46||decoded.duration<.15)throw Error()
+let count=Math.min(decoded.length,45*rate),data=new DataView(new ArrayBuffer(44+count*2))
+function ascii(offset,s){for(let i=0;i<s.length;i++)data.setUint8(offset+i,s.charCodeAt(i))}
+ascii(0,'RIFF');ascii(8,'WAVEfmt ');ascii(36,'data')
+for(let [i,n] of [[4,36+count*2],[16,16],[24,rate],[28,rate*2],[40,count*2]])data.setUint32(i,n,true)
+for(let [i,n] of [[20,1],[22,1],[32,2],[34,16]])data.setUint16(i,n,true)
+let samples=decoded.getChannelData(0)
+for(let i=0;i<count;i++)data.setInt16(44+i*2,Math.min(1,Math.max(-1,samples[i]))*32767,true)
+return dataURL(new Blob([data.buffer],{type:'audio/wav'}))
+}
+function releaseRecording(r){
+clearInterval(r.tick);clearTimeout(r.limit)
+r.stream?.getTracks().forEach(t=>t.stop())
+if(recording===r){recording=null;pending--;r.start.disabled=false;r.stop.disabled=true}
+}
+function stopRecording(cancel=false){
+let r=recording;if(!r)return
+r.cancel=cancel
+if(r.rec?.state==='recording')r.rec.stop()
+r.stream?.getTracks().forEach(t=>t.stop());clearInterval(r.tick);clearTimeout(r.limit)
+r.stop.disabled=true
+if(cancel)releaseRecording(r)
+}
+async function startRecording(){
+if(recording||pending)return
+let r=recording={start:document.getElementById('record'),stop:document.getElementById('stop'),label:document.getElementById('recordTime'),status:document.getElementById('micStatus')}
+pending++;r.start.disabled=true;r.status.textContent='Waiting for microphone access…'
+try{
+if(!window.MediaRecorder||!navigator.mediaDevices?.getUserMedia)throw Error()
+app.querySelectorAll('audio').forEach(a=>a.pause());stopSong()
+r.stream=await navigator.mediaDevices.getUserMedia({audio:true})
+if(r.cancel){releaseRecording(r);return}
+let chunks=[],rec=r.rec=new MediaRecorder(r.stream)
+rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)}
+rec.onerror=()=>{stopRecording(true);r.status.textContent='Recording interrupted. Please try again.'}
+rec.onstop=async()=>{
+if(r.cancel)return
+try{
+let value=await voiceWave(new Blob(chunks,{type:rec.mimeType}))
+if(!r.cancel){media.voice=value;voicePreview();r.status.textContent='Listen back or record again.'}
+}catch{r.status.textContent='Couldn’t use that recording. Try again or choose a file.'}
+finally{releaseRecording(r)}
+}
+rec.start();r.stop.disabled=false;r.status.textContent='Recording…';let start=Date.now()
+r.tick=setInterval(()=>r.label.textContent=Math.min(45,Math.floor((Date.now()-start)/1000))+' / 45 seconds',300)
+r.limit=setTimeout(()=>{if(r===recording)stopRecording()},45000)
+}catch{releaseRecording(r);r.status.textContent='Microphone unavailable. Choose a voice file or skip this step.'}
+}
+window.addEventListener('pagehide',()=>stopRecording(true))
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&recording?.rec?.state==='recording')stopRecording()})
 function selectedMedia(){
 let m={}
-if(media.photo){m.photo=media.photo;m.caption=media.caption||''}
-if(media.song){m.song=media.song;m.why=media.why||''}
+if(choose(d,'album')){
+if(media.photos?.length)m.photos=media.photos
+if(media.song){m.song=media.song;m.why=d.why||''}
+}
+if(choose(d,'voice')&&media.voice)m.voice=media.voice
 return m}
 function checkMedia(m={}){
-let out={}
-for(let [key,prefix,max] of [['photo','data:image/jpeg;base64,',2500000],['song','data:audio/mpeg;base64,',8100000]]){
-if(!m[key])continue
-if(typeof m[key]!=='string'||!m[key].startsWith(prefix)||m[key].length>max||/[^A-Za-z0-9+/=]/.test(m[key].slice(prefix.length)))throw Error()
-out[key]=m[key]}
-for(let k of ['caption','why'])out[k]=typeof m[k]==='string'?m[k].slice(0,160):''
-return out}
+let out={photos:[]}
+function verify(str,kind,limit){
+if(typeof str!=='string'||str.length>limit||!str.startsWith('data:'+kind+';base64,')||/[^A-Za-z0-9+/=]/.test(str.slice(str.indexOf(',')+1)))throw Error()
+return str}
+for(let p of (m.photos|| (m.photo?[{src:m.photo,caption:m.caption}]:[])).slice(0,6)){
+out.photos.push({src:verify(p.src,'image/jpeg',m.photo?2500000:330000),caption:String(p.caption||'').slice(0,160)})}
+if(m.song)out.song=verify(m.song,'audio/mpeg',8100000)
+if(m.voice)out.voice=verify(m.voice,'audio/wav',2000000)
+out.why=String(m.why||'').slice(0,160)
+return out
+}
+function hasMedia(){return Object.keys(selectedMedia()).length>0}
 function memoryPage(){
 screen=memoryPage
-show(`<div class="label">A moment of ours</div><div id="snap" class="snap"></div>${primary('One more thing','reveal(2)')}`,gift.theme)
-let figure=document.getElementById('snap'),img=new Image()
-img.alt='A photo from your friend';img.src=playingMedia.photo
-let caption=document.createElement('p');caption.textContent=playingMedia.caption||'I’ll never forget the time we '+end(gift.memory)
-figure.append(img,caption)}
+let rows=playingMedia.photos||[],idx=0
+show(`<div class="label">A moment of ours</div>
+${rows.length?`<figure class="photoStage"><img id="frame" alt="A shared memory"><figcaption id="caption"></figcaption></figure>`:''}
+${rows.length>1?`<div class="row gallerynav"><button class="smallbtn" aria-label="Previous photo" id="prev">←</button><span id="index" aria-live="polite"></span><button class="smallbtn" aria-label="Next photo" id="next">→</button></div><button id="auto" class="mini">Play slideshow</button>`:''}
+${playingMedia.song?`<div class="band"><p>${esc(playingMedia.why||'A song for you')}</p><button class="mini" id="soundtrack" onclick="music(document.querySelector('.sound'))">Play song</button></div>`:''}
+${backGift()}`,gift.theme)
+if(playingMedia.song){if(!song.getAttribute('src')){stopSong();song.src=playingMedia.song}songState()}
+if(!rows.length)return
+let get=id=>document.getElementById(id),auto=get('auto')
+function frame(i){
+idx=(i+rows.length)%rows.length;get('frame').src=rows[idx].src;get('caption').textContent=rows[idx].caption
+if(auto)get('index').textContent=(idx+1)+' / '+rows.length
+}
+frame(0)
+if(!auto)return
+function pause(){clearInterval(slideTimer);slideTimer=null;auto.textContent='Play slideshow'}
+pause()
+auto.onclick=()=>{if(slideTimer)return pause();auto.textContent='Pause slideshow';slideTimer=setInterval(()=>frame(idx+1),4500)}
+get('prev').onclick=()=>{pause();frame(idx-1)}
+get('next').onclick=()=>{pause();frame(idx+1)}
+let x,y
+get('frame').ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY}
+get('frame').ontouchend=e=>{let delta=e.changedTouches[0].clientX-x;if(Math.abs(delta)>45&&Math.abs(e.changedTouches[0].clientY-y)<45){pause();frame(idx+(delta<0?1:-1))}}
+}
 function sharingOptions(){
-let attached=media.song||media.photo
+let attached=hasMedia()
 return `${!attached&&publicSite()?`<label>Gift link<input readonly onclick="this.select()" value="${esc(url)}"></label>${primary('Copy gift link','copyGift()')}`:'<p>Download the complete gift and send the file to your friend. It works offline.</p>'}
 <button class="mini" onclick="downloadGift()">Download gift (.html)</button>
 <div role="status"></div>
@@ -460,7 +942,7 @@ let id=base64(random(18)),raw=random(32),iv=random(12)
 let content=new TextEncoder().encode(JSON.stringify({letter:payload,attachments:selectedMedia()}))
 let cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},await keyFor(raw),content)
 let blob=base64(new Uint8Array(cipher)),pass='v1.'+id+'.'+base64(raw)+'.'+base64(iv)
-if(blob.length>15000000)throw Error()
+if(blob.length>15000000){box.textContent='This gift is too large for online sharing. Remove a photo or shorten the song, or download the complete gift.';btn.disabled=false;return}
 let r=await fetch(db+id+'.json?print=silent',{method:'PUT',body:JSON.stringify(blob),credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(90000)})
 if(!r.ok)throw Error()
 box.textContent='Uploaded. Keep this '+(publicSite()?'link':'pass')+' to open the gift.'
@@ -486,5 +968,3 @@ return JSON.parse(new TextDecoder().decode(bytes))}
 
 window.onhashchange=route;route()
 </script></body></html>
-
-
