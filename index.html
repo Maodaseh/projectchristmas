@@ -226,6 +226,39 @@ button.mini[aria-pressed=true],.moods button[aria-pressed=true]{background:var(-
 header .brand{min-width:0}
 header .row{flex-shrink:0}
 #greeting{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+body:has(#authorNote[open]){overflow:hidden}
+#authorNote{color:var(--green);background:var(--paper);border:0;border-radius:15px;margin:auto;width:min(635px,94vw);max-width:94vw;padding:10px;max-height:94svh;box-shadow:0 20px 100px #10262255;overflow:hidden}
+#authorNote::backdrop{background:#10282287;backdrop-filter:blur(4px)}
+.noteSheet{display:flex;flex-direction:column;max-height:calc(94svh - 20px);border:1px solid #bf985977;border-radius:9px}
+.noteTop,.noteBottom{display:flex;align-items:center;justify-content:center;position:relative;margin:0 6%;flex-shrink:0}
+.noteTop{min-height:58px;border-bottom:1px solid #bf985959}
+.noteTop button{position:absolute;right:0;min-height:44px;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.noteBottom{padding:12px 0;border-top:1px solid #bf985959}
+.noteBottom .primary{padding:13px 26px}
+#authorNote article{padding:0 8%;min-height:0;overflow-y:auto;overscroll-behavior:contain;outline:none;font:19px/1.55 Georgia,serif}
+#authorNote article:focus-visible{outline:1px dotted #bf985975;outline-offset:-3px}
+#authorNote h2{font-size:clamp(32px,5vw,43px);text-align:center;margin:27px auto}
+#authorNote p{margin:0 0 1em}
+#noteTitle em{white-space:nowrap}
+.noteBottom{flex-direction:column;gap:6px}
+.noteBottom small{font:italic 14px Georgia;color:var(--green)}
+@media(max-height:480px){.noteBottom small{display:none}}
+#authorNote .noteClosing{color:var(--red);font-style:italic}
+#authorNote .heart{text-align:center;font-size:24px;margin:0 auto 20px}
+.noteAgain{display:block;margin:12px auto 0;font:italic 16px Georgia;text-decoration:underline;text-underline-offset:4px}
+.intro .noteAgain{margin-left:0;padding-left:0}
+@media(max-width:850px){.intro .noteAgain{margin-left:auto;padding:6px;margin-top:2px}}
+@media(max-width:560px){
+ #authorNote article{font-size:17px;padding:0 6%}
+ .noteTop{justify-content:space-between;min-height:50px}
+ .noteTop .label{font-size:10px;letter-spacing:1.3px}
+ .noteTop .label:before,.noteTop .label:after{display:none}
+ .noteTop button{position:static}
+ .noteBottom .primary{width:100%}
+}
+@media(max-height:480px){.noteTop{min-height:44px}.noteBottom{padding:4px 0}.noteBottom .primary{padding:7px 16px}}
+@media print{#authorNote,.noteAgain{display:none!important}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
 <path id="pine" d="M0 0L-14 39 -7 36 -24 68 -13 63 -36 102 -21 96 -46 138 -27 130 -55 176 -5 162 -5 192 5 192 5 162 55 176 27 130 46 138 21 96 36 102 13 63 24 68 7 36 14 39Z"/>
@@ -258,6 +291,25 @@ header .row{flex-shrink:0}
 <header><button class="brand" onclick="home()"><svg width="43" height="36" viewBox="0 0 48 40"><g transform="rotate(-10 24 20)"><rect x="3" y="7" width="42" height="28" rx="3" fill="#bf3535"/><path d="M4 9L24 24 44 9M5 34L19 20M43 34L29 20" stroke="#ffecc6" stroke-width="1.5" fill="none"/><use href="#heart" fill="#fff4d5" transform="translate(24 21) scale(.32)"/></g></svg><span id="greeting">Dear December</span></button>
 <div class="row"><button class="help" aria-label="How it works" onclick="how()"><span>How it works</span></button><button class="sound" aria-label="Toggle music" title="Toggle music" onclick="music(this)" aria-pressed="false"></button></div></header>
 <main id="app"></main>
+<dialog id="authorNote" aria-labelledby="noteTitle">
+ <div class="noteSheet">
+  <div class="noteTop"><div class="label">A note from the author</div><button type="button" onclick="closeNote()" aria-label="Skip author’s note">Skip</button></div>
+  <article tabindex="0" aria-label="Christmas message" autofocus>
+   <h2 id="noteTitle">Merry Christmas <em>to you.</em></h2>
+   <p>Before you start thinking about all the things you could have done differently this year, take a breath. You did well. You gave it your best.</p>
+   <p>You laughed, you smiled, you cried. You fell down and got back up. You won some and lost some. For a little while, let all of that rest.</p>
+   <p>Now think of someone who was there for you when you needed them most.</p>
+   <p>I think one of the greatest gifts you received this year was that person.</p>
+   <p>Why them? Because they gave you their time. Think of all the things they could have done with a free evening. On one of your hardest days, they chose to spend it with you.</p>
+   <p>Maybe they showed up at your door. Maybe it was a call or a simple <em>“Did you get home okay?”</em> You might go months without seeing each other, but when you’re feeling low, you know who’ll help you find your way back.</p>
+   <p>To me, Christmas has never been about expensive presents or big parties. It’s about making time for the people who made us smile and stayed beside us when we felt alone, even when there are miles between us.</p>
+   <p class="noteClosing">So go on. Tell them what they mean to you. Thank them for that one thing they did that you still remember. They might have forgotten it. You haven’t.</p>
+   <div aria-hidden="true" class="heart">♥</div>
+  </article>
+  <div class="noteBottom"><small hidden>Scroll to read more ↓</small><button class="primary" onclick="closeNote()">Continue</button></div>
+ </div>
+</dialog>
+
 <script>
 
 const app=document.querySelector('main'),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -303,13 +355,28 @@ app.innerHTML=landing?html:'<section class="card">'+html+'</section>'
 window.scrollTo(0,0)
 let title=app.querySelector('h1,h2');if(title){title.tabIndex=-1;title.style.outline='none';title.focus({preventScroll:true})}
 }
+
+const authorNote=document.getElementById('authorNote')
+function closeNote(){authorNote.close()}
+function openNote(label='Back to where I was'){
+ authorNote.querySelector('.noteBottom button').textContent=label
+ if(!authorNote.open)authorNote.showModal()
+ const article=authorNote.querySelector('article')
+ article.scrollTop=0
+ const hint=authorNote.querySelector('small')
+ hint.hidden=article.scrollHeight<=article.clientHeight
+ article.onscroll=()=>{if(article.scrollTop>8)hint.hidden=true}
+}
+function noteLink(){
+ return '<button class="noteAgain" onclick="openNote()">Read the author’s note</button>'
+}
 function home(){
 greet(d.to);stopSong();
 if(location.hash)try{history.replaceState(null,'',location.href.split('#')[0])}catch{}
 screen=home
-show(`<div class="intro"><div class="label">The Christmas Post</div><h1>Send a little<br><em>Christmas magic</em></h1><p>Turn your favorite memories and inside jokes into a heartfelt Christmas letter for a friend.</p><div class="row">${primary(d.to?'Continue my letter':'Create a letter',d.letter?'edit()':'ask()')}<button class="link" onclick="demo()">Open a sample</button></div>${d.to?'<button class="link small" onclick="resetDraft()">Start over</button>':''}</div>${art}`,'',true)}
+show(`<div class="intro"><div class="label">The Christmas Post</div><h1>Send a little<br><em>Christmas magic</em></h1><p>Turn your favorite memories and inside jokes into a heartfelt Christmas letter for a friend.</p><div class="row">${primary(d.to?'Continue my letter':'Create a letter',d.letter?'edit()':'ask()')}<button class="link" onclick="demo()">Open a sample</button></div>${noteLink()}${d.to?'<button class="link small" onclick="resetDraft()">Start over</button>':''}</div>${art}`,'',true)}
 function resetDraft(){if(confirm('Clear this draft?')){d={};media={};step=version=0;ask()}}
-function how(){if(screen===how)return;previous=screen;screen=how;show(`<div class="label">The Christmas Post</div><h2>How it works</h2><p><b>1 · Tell us about your friend</b><br>Use the prompts or choose “Write my own” after adding your names.</p><p><b>2 · Make it yours</b><br>Choose your stationery and add optional touches like photos, candles or a voice note. You can skip all of them.</p><p><b>3 · Send a surprise</b><br>Create a short link or download the complete gift file. Friends can choose what to open or send back. Anyone with it can read the letter.</p>${primary('Go back','previous()')}`)}
+function how(){if(screen===how)return;previous=screen;screen=how;show(`<div class="label">The Christmas Post</div><h2>How it works</h2><p><b>1 · Tell us about your friend</b><br>Use the prompts or choose “Write my own” after adding your names.</p><p><b>2 · Make it yours</b><br>Choose your stationery and add optional touches like photos, candles or a voice note. You can skip all of them.</p><p><b>3 · Send a surprise</b><br>Create a short link or download the complete gift file. Friends can choose what to open or send back. Anyone with it can read the letter.</p>${primary('Go back','previous()')}${noteLink()}`)}
 const steps=[
 ['Who’s this for?','Nicknames are welcome. Follow the prompts or write your own letter.',{to:'Your friend’s name',from:'Your name'}],
 ['What’s your friendship like?','Pick the one that feels most like you.',{type:['Partners in crime','Childhood friends','Long-distance friends','My comfort person','Good friends']}],
@@ -499,7 +566,7 @@ ${keys.length?`<div class="label">For you to explore</div><p class="hint">Open w
 ${mode==='gift'&&keys.some(k=>['book','invite','star','lights','hug'].includes(k))?primary('Send a postcard back','postcard()'):''}
 ${mode==='gift'?'<button class="link" onclick="makeWish()">A wish just for you</button>':''}
 ${pdfButton()}<div class="row"><button class="link" onclick="reveal(0)">Open again</button>${mode==='gift'?'<button class="link" onclick="home()">Write a letter back</button>':''}</div>`]
-show(views[i]+extra,g.theme)
+show(views[i]+extra+(i===0||i===4?noteLink():''),g.theme)
 if(i===4&&keys.length){app.querySelector('.card').classList.add('wide');if(lastVisit)focusTile(lastVisit)}
 }
 function routeArt(g){
@@ -957,12 +1024,12 @@ if(Object.values(raw).some(v=>typeof v!=='string'))throw Error()
 resetExchange()
 if(raw.kind==='reply'){
 if(!raw.to||!raw.from||(raw.rsvp&&!/^[0-3]$/.test(raw.ritual)))throw Error()
-returnCard(raw);offerShorterLink(s,true);return}
+returnCard(raw);offerShorterLink(s,true);openNote('Read my postcard');return}
 let g=pack(raw)
 if(playingMedia.photos?.length||playingMedia.song)g.options+=',album'
 if(playingMedia.voice)g.options+=',voice'
 if(!g.to||!g.letter||Object.values(g).some(v=>typeof v!=='string'))throw Error()
-gift=g;mode='gift';reveal(0);offerShorterLink(s,false)
+gift=g;mode='gift';reveal(0);offerShorterLink(s,false);openNote('Continue to my gift')
 }catch{screen=home;show('<h2>This letter couldn’t open</h2><p>Check your connection for online gifts, or ask your friend for the complete offline file.</p>'+primary('Home','home()'))}}
 async function wrap(){
 if(!ready())return
@@ -980,6 +1047,7 @@ catch(e){if(e.name!=='AbortError'){share.textContent='Use the copy button instea
 container.before(share)}
 function downloadGift(reply=false){
 let html=document.documentElement.cloneNode(true)
+html.querySelector('#authorNote').removeAttribute('open')
 html.querySelector('#greeting').textContent='Dear December'
 html.querySelector('#greeting').removeAttribute('title')
 html.querySelector('title').textContent='Dear December · Christmas letters'
@@ -993,7 +1061,7 @@ let a=document.createElement('a');a.download=reply?'Christmas-postcard.html':'Ch
 function route(){
 const fragment=location.hash.slice(1)
 const s=fragment.startsWith('gift=')?fragment.slice(5):fragment||document.documentElement.dataset.gift
-if(!s)return home()
+if(!s){home();openNote('Continue to Dear December');return}
 receive(s,fragment?{}:JSON.parse(document.documentElement.dataset.media||'{}'))
 }
 const db='https://medicine-reminder-app-7abd9-default-rtdb.asia-southeast1.firebasedatabase.app/dearDecember/v1/'
@@ -1317,5 +1385,5 @@ iv=blob.slice(3,19);blob=blob.slice(20)
 const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:unbase(iv)},await keyFor(raw),unbase(blob))
 return JSON.parse(new TextDecoder().decode(bytes))
 }
-window.onhashchange=route;route()
+window.onhashchange=()=>{closeNote();route()};route()
 </script></body></html>
