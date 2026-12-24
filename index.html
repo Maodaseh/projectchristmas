@@ -259,6 +259,16 @@ body:has(#authorNote[open]){overflow:hidden}
 }
 @media(max-height:480px){.noteTop{min-height:44px}.noteBottom{padding:4px 0}.noteBottom .primary{padding:7px 16px}}
 @media print{#authorNote,.noteAgain{display:none!important}}
+
+.noteTop .noteSound{position:absolute;left:0;right:auto;color:var(--green);font-size:13px;padding:4px;text-decoration:none;min-width:62px}
+.noteTop .noteSound[aria-pressed=true]{color:var(--red)}
+@media(max-width:640px){
+ .noteTop .noteSound{position:static;min-width:0;font-size:12px}
+ .noteTop{justify-content:space-between;gap:4px;margin-inline:3%}
+ .noteTop .label{font-size:10px;letter-spacing:1px;text-align:center}
+ .noteTop .label:before,.noteTop .label:after{display:none}
+ .noteTop button{position:static;padding-inline:4px}
+}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
 <path id="pine" d="M0 0L-14 39 -7 36 -24 68 -13 63 -36 102 -21 96 -46 138 -27 130 -55 176 -5 162 -5 192 5 192 5 162 55 176 27 130 46 138 21 96 36 102 13 63 24 68 7 36 14 39Z"/>
@@ -293,7 +303,7 @@ body:has(#authorNote[open]){overflow:hidden}
 <main id="app"></main>
 <dialog id="authorNote" aria-labelledby="noteTitle">
  <div class="noteSheet">
-  <div class="noteTop"><div class="label">A note from the author</div><button type="button" onclick="closeNote()" aria-label="Skip author’s note">Skip</button></div>
+  <div class="noteTop"><button class="noteSound" type="button" onclick="music()">Music on</button><div class="label">A note from the author</div><button type="button" onclick="closeNote()" aria-label="Skip author’s note">Skip</button></div>
   <article tabindex="0" aria-label="Christmas message" autofocus>
    <h2 id="noteTitle">Merry Christmas <em>to you!</em></h2>
    <p>This is a reminder that you did well and gave your best this year. You might have laughed, smiled, cried, fallen down, gotten back up, lost some, and won some—but right now, take a break from all those thoughts and show your gratitude to the people who were there when you needed someone.</p>
@@ -324,13 +334,17 @@ document.querySelector('#snow').innerHTML=Array.from({length:70},()=>`<i style="
 let audio,timer
 function icon(on){document.querySelector('.sound').innerHTML=`<svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"><path d="M3 9H7L12 5V19L7 15H3Z"/><path d="${on?'M16 8Q20 12 16 16M19 4Q26 12 19 20':'M16 10L21 15M21 10L16 15'}"/></svg>`}
 icon(false)
-function bells(b){
-if(timer){clearInterval(timer);timer=null;audio.close()}else{
+function startBells(){
 audio=new AudioContext();let i=0
-function play(){let f=[392,494,587,740,659,587,494,0,330,392,494,587,523,494,392,0,262,330,392,523,659,587,523,0,294,370,440,587,494,440,370,0][i++%32];if(!f)return
+audio.onstatechange=()=>{
+ clearInterval(timer);timer=null
+ if(audio.state!=='running'){if(audio.state==='suspended'&&audiblePage()&&!song.getAttribute('src'))audio.resume().catch(()=>{});return}
+ if(!audiblePage()||song.getAttribute('src')){audio.suspend().catch(()=>{});return}
+ play();timer=setInterval(play,480)
+}
+function play(){if(audio.state!=='running'||!audiblePage()||song.getAttribute('src'))return;let f=[392,494,587,740,659,587,494,0,330,392,494,587,523,494,392,0,262,330,392,523,659,587,523,0,294,370,440,587,494,440,370,0][i++%32];if(!f)return
 let n=audio.currentTime,o=audio.createOscillator(),g=audio.createGain();o.frequency.value=f;g.gain.setValueAtTime(.001,n);g.gain.exponentialRampToValueAtTime(.055,n+.025);g.gain.exponentialRampToValueAtTime(.0001,n+1.8);o.connect(g).connect(audio.destination);o.start();o.stop(n+2)}
-play();timer=setInterval(play,480)}
-b.setAttribute('aria-pressed',!!timer);icon(!!timer)}
+}
 const sample={miss:'Make some chai and put on our bus playlist. I’m probably still singing the wrong words.',ritual:'1',to:'Potato',from:'Manoj',type:'Partners in crime',joke:'Stealing fries before I even sit down',bond:'we could laugh at ourselves even when everything went wrong',another:'those long walks back from the library',now:'I miss our little walks. Can we take one this weekend?',memory:'got lost looking for our first college class',love:'you listen without trying to fix everything',thanks:'staying up with me when I couldn’t sleep',wish:'see just how much you’re capable of',plan:'take that train trip to the mountains',ps:'I’ll even share my fries this time.',tone:'Playful',theme:'Cottage'}
 let d={},step=0,version=0,gift,mode,previous,screen
 function greetingFor(name){return 'Dear '+(String(name||'').trim()||'December')}
@@ -552,7 +566,7 @@ screen=()=>reveal(i)
 let g=gift,extra=mode==='preview'?'<button class="link" onclick="edit()">Return to editor</button>':mode==='sample'?'<button class="link" onclick="ask()">Create my own</button>':''
 let keys=types.filter(k=>choose(g,k))
 let views=[
-`<div class="label">Special delivery</div><h2>For <em>${esc(g.to)}</em></h2><button class="seal" aria-label="Break the seal" onclick="openLetter()">${art}</button><p>Someone made a little Christmas magic just for you.</p>${playingMedia.song?'<label class="tick"><input id="startSound" type="checkbox">Play their song when I open the envelope</label>':''}${primary('Open my surprise','openLetter()')}${g.simple!=='yes'?'<button class="link" onclick="stopSong();reveal(3)">Go straight to the letter</button>':''}`,
+`<div class="label">Special delivery</div><h2>For <em>${esc(g.to)}</em></h2><button class="seal" aria-label="Break the seal" onclick="openLetter()">${art}</button><p>Someone made a little Christmas magic just for you.</p>${playingMedia.song?'<label class="tick"><input id="startSound" type="checkbox" onchange="preferMusic(this.checked)" '+(musicEnabled?'checked':'')+'>Play their song when I open the envelope</label>':''}${primary('Open my surprise','openLetter()')}${g.simple!=='yes'?'<button class="link" onclick="if(playingMedia.song)selectTrack(playingMedia.song);reveal(3)">Go straight to the letter</button>':''}`,
 `<div class="label">North Pole friendship club</div><div class="heart">✦</div><h2>${g.joke?'Gold medal for…':'A memory worth keeping'}</h2><div class="token">${g.joke?esc(g.joke):'I’ll never forget the time we '+esc(end(g.memory))}</div><p>${g.joke?'Awarded to '+esc(g.to)+' by unanimous vote.':'Some moments belong in a snow globe.'}</p><small id="soundNotice"></small>${primary('One more thing','reveal(2)')}`,
 `<div class="label">A little reminder</div><div class="heart">♥</div><h2>I love that <em>${esc(end(g.love))}</em></h2>${primary('Read my letter','reveal(3)')}`,
 `<div class="label">Christmas post</div><p class="letter">${esc(g.letter)}</p>${pdfButton()}<div class="row"><button onclick="window.print()">Print</button>${primary(g.ps?'Read the P.S.':keys.length?'Unwrap the extras':'One last wish','reveal(4)')}</div>`,
@@ -600,7 +614,7 @@ case 'voice':body=`<p>A few words from ${esc(g.from)}. Listen when you’re read
 case 'react':body=`<p>No need to write anything. Pick a reply and share it if you like.</p><div class="choices">${signals.map((s,i)=>`<button ${real?'':'disabled'} onclick="quickReply(${i})">${s}</button>`).join('')}</div>${real?'':'<p class="hint">Replies are available in the finished gift.</p>'}`;break
 }
 show(`<div class="label">A gift from ${esc(g.from)}</div><h2>${toolsList[k][0]}</h2>${body}${backGift()}`,g.theme)
-if(k==='voice'){let a=app.querySelector('audio');a.src=playingMedia.voice;a.onplay=()=>{if(timer)bells(document.querySelector('.sound'));song.pause()}}
+if(k==='voice')app.querySelector('audio').src=playingMedia.voice
 if(k==='hug'){
 let btn=document.getElementById('hug')
 function squeeze(){btn.classList.add('sent');btn.innerHTML=hugGraphic(true);document.getElementById('hugText').textContent=g.hugNote||'Imagine me squeezing you tight. I’m right here.'}
@@ -1063,27 +1077,107 @@ const db='https://medicine-reminder-app-7abd9-default-rtdb.asia-southeast1.fireb
 let media={},playingMedia={},pending=0
 const song=new Audio()
 song.volume=.48
+let musicEnabled=true,away=false,trackEnded=false,playPending=false
+try{musicEnabled=localStorage.getItem('december-muted')!=='yes'}catch{}
+function foreground(){return !away&&!document.hidden&&document.hasFocus()}
+function audiblePage(){
+ return foreground()&&musicEnabled&&!recording&&!trackEnded&&
+ !Array.from(app.querySelectorAll('audio')).some(a=>!a.paused)
+}
 function songState(){
-let control=document.getElementById('soundtrack');if(control)control.textContent=song.paused?'Play song':'Pause song'
-const active=!song.paused||!!timer
-icon(active)
-let b=document.querySelector('.sound')
-b.setAttribute('aria-pressed',active)
-b.title=active?'Pause music':'Play music'
-b.setAttribute('aria-label',b.title)}
-song.onplay=song.onpause=song.onended=songState
-function stopSong(){
-if(timer){clearInterval(timer);timer=null;audio.close()}
-song.pause();song.removeAttribute('src');song.load();songState()}
-function playSong(){
-song.play().catch(()=>{if(song.getAttribute('src')){songState();let note=app.querySelector('#soundNotice');if(note)note.textContent='Tap the sound button to try playing the song.'}})}
-function music(b){
-app.querySelectorAll('audio').forEach(a=>a.pause())
-if(song.getAttribute('src')){if(song.paused)playSong();else song.pause()}
-else{bells(b);songState()}}
+ const control=document.getElementById('soundtrack')
+ if(control)control.textContent=song.paused?'Play song':'Pause song'
+ const on=musicEnabled&&!trackEnded
+ icon(on)
+ for(const b of document.querySelectorAll('.sound,.noteSound')){
+  b.setAttribute('aria-pressed',String(on))
+  b.title=on?'Mute music':'Play music'
+  b.setAttribute('aria-label',b.title)
+  if(b.classList.contains('noteSound'))b.textContent=on?'Music on':'Music off'
+ }
+}
+function pauseBackground(){
+ song.pause()
+ if(audio&&audio.state!=='closed')audio.suspend().catch(()=>{})
+ songState()
+}
+function syncMusic(){
+ if(!audiblePage()){pauseBackground();return}
+ if(song.getAttribute('src')){
+  if(audio?.state==='running')audio.suspend().catch(()=>{})
+  if(song.paused&&!playPending){
+   playPending=true
+   song.play().catch(e=>{
+    if(e.name!=='AbortError'&&foreground()){
+     const n=document.getElementById('soundNotice')
+     if(n)n.textContent='Tap the sound button to play the song.'
+    }
+   }).finally(()=>{playPending=false;songState()})
+  }
+ }else{
+  if(!audio&&window.AudioContext){try{startBells()}catch{}}
+  if(audio&&audio.state!=='running')audio.resume().catch(()=>{})
+ }
+ songState()
+}
+function selectTrack(src=''){
+ if((song.getAttribute('src')||'')!==src){
+  song.pause()
+  if(src)song.src=src
+  else{song.removeAttribute('src');song.load()}
+ }
+ trackEnded=false
+ syncMusic()
+}
+function stopSong(){selectTrack()}
+function preferMusic(on){
+ musicEnabled=on
+ try{localStorage.setItem('december-muted',on?'no':'yes')}catch{}
+ trackEnded=false
+ const check=document.getElementById('startSound')
+ if(check)check.checked=on
+ syncMusic()
+}
+function music(){
+ const enable=!musicEnabled||trackEnded
+ if(enable)app.querySelectorAll('audio').forEach(a=>a.pause())
+ preferMusic(enable)
+}
+song.onplay=()=>{if(!audiblePage())song.pause();songState()}
+song.onpause=songState
+song.onended=()=>{trackEnded=true;songState()}
 function openLetter(){
-if(playingMedia.song&&document.getElementById('startSound')?.checked){stopSong();song.src=playingMedia.song;playSong()}
-reveal(gift.simple==='yes'?3:1)}
+ if(playingMedia.song)selectTrack(playingMedia.song)
+ reveal(gift.simple==='yes'?3:1)
+}
+function quietPage(){
+ away=true
+ pauseBackground()
+ app.querySelectorAll('audio').forEach(a=>a.pause())
+}
+function returnToPage(){
+ if(document.hidden||!document.hasFocus())return
+ away=false;syncMusic()
+}
+window.addEventListener('blur',quietPage)
+window.addEventListener('pagehide',quietPage)
+window.addEventListener('focus',returnToPage)
+window.addEventListener('pageshow',returnToPage)
+document.addEventListener('visibilitychange',()=>document.hidden?quietPage():returnToPage())
+document.addEventListener('freeze',quietPage)
+document.addEventListener('resume',returnToPage)
+function unlockAudio(e){
+ if(e.target.closest?.('.sound,.noteSound,#soundtrack,audio,#startSound'))return
+ if(document.hasFocus()&&!document.hidden&&musicEnabled&&(away||(!song.getAttribute('src')&&audio?.state!=='running')))returnToPage()
+}
+for(const event of ['pointerup','click','keydown'])document.addEventListener(event,unlockAudio,true)
+app.addEventListener('play',e=>{
+ if(e.target.tagName!=='AUDIO')return
+ if(!foreground()){e.target.pause();return}
+ app.querySelectorAll('audio').forEach(a=>{if(a!==e.target)a.pause()})
+ pauseBackground()
+},true)
+app.addEventListener('pause',()=>queueMicrotask(syncMusic),true)
 function dataURL(file){return new Promise((ok,no)=>{let reader=new FileReader();reader.onload=()=>ok(reader.result);reader.onerror=no;reader.readAsDataURL(file)})}
 /* Local media. No microphone request until the Record button is tapped. */
 let recording=null,slideTimer,clockTimer,holdTimer
@@ -1196,7 +1290,7 @@ return dataURL(new Blob([data.buffer],{type:'audio/wav'}))
 function releaseRecording(r){
 clearInterval(r.tick);clearTimeout(r.limit)
 r.stream?.getTracks().forEach(t=>t.stop())
-if(recording===r){recording=null;pending--;r.start.disabled=false;r.stop.disabled=true}
+if(recording===r){recording=null;pending--;r.start.disabled=false;r.stop.disabled=true;queueMicrotask(syncMusic)}
 }
 function stopRecording(cancel=false){
 let r=recording;if(!r)return
@@ -1212,7 +1306,7 @@ let r=recording={start:document.getElementById('record'),stop:document.getElemen
 pending++;r.start.disabled=true;r.status.textContent='Waiting for microphone access…'
 try{
 if(!window.MediaRecorder||!navigator.mediaDevices?.getUserMedia)throw Error()
-app.querySelectorAll('audio').forEach(a=>a.pause());stopSong()
+app.querySelectorAll('audio').forEach(a=>a.pause());pauseBackground()
 r.stream=await navigator.mediaDevices.getUserMedia({audio:true})
 if(r.cancel){releaseRecording(r);return}
 let chunks=[],rec=r.rec=new MediaRecorder(r.stream)
@@ -1261,7 +1355,7 @@ ${rows.length?`<figure class="photoStage"><img id="frame" alt="A shared memory">
 ${rows.length>1?`<div class="row gallerynav"><button class="smallbtn" aria-label="Previous photo" id="prev">←</button><span id="index" aria-live="polite"></span><button class="smallbtn" aria-label="Next photo" id="next">→</button></div><button id="auto" class="mini">Play slideshow</button>`:''}
 ${playingMedia.song?`<div class="band"><p>${esc(playingMedia.why||'A song for you')}</p><button class="mini" id="soundtrack" onclick="music(document.querySelector('.sound'))">Play song</button></div>`:''}
 ${backGift()}`,gift.theme)
-if(playingMedia.song){if(!song.getAttribute('src')){stopSong();song.src=playingMedia.song}songState()}
+if(playingMedia.song){if(!song.getAttribute('src'))selectTrack(playingMedia.song);songState()}
 if(!rows.length)return
 let get=id=>document.getElementById(id),auto=get('auto')
 function frame(i){
@@ -1380,5 +1474,5 @@ iv=blob.slice(3,19);blob=blob.slice(20)
 const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:unbase(iv)},await keyFor(raw),unbase(blob))
 return JSON.parse(new TextDecoder().decode(bytes))
 }
-window.onhashchange=()=>{closeNote();route()};route()
+syncMusic();window.onhashchange=()=>{closeNote();route()};route()
 </script></body></html>
