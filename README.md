@@ -31,6 +31,14 @@ The recipient can skip to the letter, leave sound off and decide which activitie
 
 The two screens do not sync live. Replies are new postcards that the reader previews and shares manually. They include the two names and selected response. Additional switches control the memory, original letter, candles and shared wishes. Neither audio nor photos are sent back. A quiet reaction contains only the reaction, names and stationery. No read receipts or automatic notifications are sent.
 
+## Downloading the letter as a PDF
+
+Choose **Download PDF** in the editor or on the ready-to-send page. The recipient can do the same while reading the letter or on the final Christmas screen. This works in the current site and in newly downloaded HTML gifts. If a phone opens the PDF in its viewer, use the device’s share or save menu to keep a copy.
+
+The browser formats the current letter locally on A4 pages using the selected stationery. The file includes the letter text only. Separate cards, the P.S., recordings, private wishes and other extras stay in the interactive gift. The PDF is an ordinary unencrypted document, so anyone with a copy can read it.
+
+The exporter uses standard Times fonts for Western text. It draws lines with emoji or complex scripts using the device’s fonts, so appearance and text selection for those lines may vary across devices. The existing print controls remain available for printing and for saving the full scrapbook.
+
 ## Media and sharing
 
 - Microphone recording requires browser support and permission. Use HTTPS or localhost for development. File selection is available if recording fails. Voice notes are converted locally to mono WAV, up to 45 seconds. Voice file input is limited to 2 MB.
