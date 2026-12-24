@@ -222,6 +222,10 @@ button.mini[aria-pressed=true],.moods button[aria-pressed=true]{background:var(-
 .pdfAction span:empty{display:none}
 .pdfAction + .row{margin-top:8px}
 @media print{.card p.letter{orphans:3;widows:3}.card{animation:none!important}body:after{display:none}}
+
+header .brand{min-width:0}
+header .row{flex-shrink:0}
+#greeting{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
 <path id="pine" d="M0 0L-14 39 -7 36 -24 68 -13 63 -36 102 -21 96 -46 138 -27 130 -55 176 -5 162 -5 192 5 192 5 162 55 176 27 130 46 138 21 96 36 102 13 63 24 68 7 36 14 39Z"/>
@@ -251,7 +255,7 @@ button.mini[aria-pressed=true],.moods button[aria-pressed=true]{background:var(-
 <g transform="translate(131 399) rotate(-26)"><use href="#holly"/><use href="#holly" transform="rotate(-57)"/><use href="#holly" transform="rotate(50)"/><g fill="url(#wax)"><circle r="13"/><circle r="13" cx="-21" cy="5"/><circle r="13" cx="-14" cy="-18"/></g></g>
 </g></defs></svg>
 <div id="woods"></div><div id="snow"></div>
-<header><button class="brand" onclick="home()"><svg width="43" height="36" viewBox="0 0 48 40"><g transform="rotate(-10 24 20)"><rect x="3" y="7" width="42" height="28" rx="3" fill="#bf3535"/><path d="M4 9L24 24 44 9M5 34L19 20M43 34L29 20" stroke="#ffecc6" stroke-width="1.5" fill="none"/><use href="#heart" fill="#fff4d5" transform="translate(24 21) scale(.32)"/></g></svg>Dear December</button>
+<header><button class="brand" onclick="home()"><svg width="43" height="36" viewBox="0 0 48 40"><g transform="rotate(-10 24 20)"><rect x="3" y="7" width="42" height="28" rx="3" fill="#bf3535"/><path d="M4 9L24 24 44 9M5 34L19 20M43 34L29 20" stroke="#ffecc6" stroke-width="1.5" fill="none"/><use href="#heart" fill="#fff4d5" transform="translate(24 21) scale(.32)"/></g></svg><span id="greeting">Dear December</span></button>
 <div class="row"><button class="help" aria-label="How it works" onclick="how()"><span>How it works</span></button><button class="sound" aria-label="Toggle music" title="Toggle music" onclick="music(this)" aria-pressed="false"></button></div></header>
 <main id="app"></main>
 <script>
@@ -282,6 +286,15 @@ play();timer=setInterval(play,480)}
 b.setAttribute('aria-pressed',!!timer);icon(!!timer)}
 const sample={miss:'Make some chai and put on our bus playlist. I’m probably still singing the wrong words.',ritual:'1',to:'Potato',from:'Manoj',type:'Partners in crime',joke:'Stealing fries before I even sit down',bond:'we could laugh at ourselves even when everything went wrong',another:'those long walks back from the library',now:'I miss our little walks. Can we take one this weekend?',memory:'got lost looking for our first college class',love:'you listen without trying to fix everything',thanks:'staying up with me when I couldn’t sleep',wish:'see just how much you’re capable of',plan:'take that train trip to the mountains',ps:'I’ll even share my fries this time.',tone:'Playful',theme:'Cottage'}
 let d={},step=0,version=0,gift,mode,previous,screen
+function greetingFor(name){return 'Dear '+(String(name||'').trim()||'December')}
+function greet(name){
+ const title=greetingFor(name)
+ const label=document.getElementById('greeting')
+ label.textContent=title
+ label.title=title
+ document.title=title+' · Christmas letters'
+}
+app.addEventListener('input',e=>{if(e.target.name==='to')greet(e.target.value)})
 function show(html,theme='',landing=false){
 leaveView()
 document.body.className=theme==='Midnight'?'midnight':theme==='Rose'?'rose':''
@@ -290,7 +303,8 @@ app.innerHTML=landing?html:'<section class="card">'+html+'</section>'
 window.scrollTo(0,0)
 let title=app.querySelector('h1,h2');if(title){title.tabIndex=-1;title.style.outline='none';title.focus({preventScroll:true})}
 }
-function home(){stopSong();
+function home(){
+greet(d.to);stopSong();
 if(location.hash)try{history.replaceState(null,'',location.href.split('#')[0])}catch{}
 screen=home
 show(`<div class="intro"><div class="label">The Christmas Post</div><h1>Send a little<br><em>Christmas magic</em></h1><p>Turn your favorite memories and inside jokes into a heartfelt Christmas letter for a friend.</p><div class="row">${primary(d.to?'Continue my letter':'Create a letter',d.letter?'edit()':'ask()')}<button class="link" onclick="demo()">Open a sample</button></div>${d.to?'<button class="link small" onclick="resetDraft()">Start over</button>':''}</div>${art}`,'',true)}
@@ -312,6 +326,7 @@ const steps=[
 ['Wrap it up','Choose the mood and stationery.',{tone:['Warm','Playful','Sentimental'],theme:['Cottage','Midnight','Rose']}]]
 const optional=['joke','plan','ps','another','bond','now']
 function ask(){
+greet(d.to);
 screen=ask
 let [title,sub,fields,hint]=steps[step]
 let body=Object.entries(fields).map(([k,v])=>{
@@ -368,6 +383,7 @@ if(!form.reportValidity())return
 d.simple='yes';d.theme??='Cottage';d.letter??='Dear '+d.to+',\n\n\n\nWith love,\n'+d.from;edit()
 }
 function edit(){
+greet(d.to);
 stopSong();screen=edit
 let keys=types.filter(k=>choose(d,k))
 show(`<div class="label">For ${esc(d.to)}</div><h2>Make it <em>yours</em></h2>
@@ -468,6 +484,7 @@ if(tile.getBoundingClientRect().bottom>window.innerHeight-80)tile.scrollIntoView
 }
 function backGift(){return '<div class="row"><button class="link" onclick="reveal(4)">Back to the gift</button></div>'}
 function reveal(i){
+greet(gift.to);
 if(i===0){stopSong();lastVisit=''}
 screen=()=>reveal(i)
 let g=gift,extra=mode==='preview'?'<button class="link" onclick="edit()">Return to editor</button>':mode==='sample'?'<button class="link" onclick="ask()">Create my own</button>':''
@@ -546,7 +563,7 @@ show(`<div class="label">Just for you</div><div class="heart">✦</div><h2>What 
 app.querySelector('form').onsubmit=e=>{
 e.preventDefault()
 const wish=app.querySelector('textarea').value.trim()
-show(`<div class="label">A note from Dear December</div><h2>Dear <em>${esc(gift.to)},</em></h2>${wish?'<div class="token">“I wish for '+esc(end(wish))+'”</div>':''}<p>${wish?'May there be room for this wish in the year ahead. Even a tiny step toward it counts.':'May the year ahead be gentle with you, even on the days when you’re still figuring out what you want.'}</p><p>Somewhere, someone paused in the middle of December to think about you. They remembered a moment you shared and put it into words. On a day when you wonder if you matter, come back to this letter.</p><div class="heart">♥</div><button class="mini" onclick="reveal(0)">Clear my wish and replay</button>`,gift.theme)
+show(`<div class="label">A note just for you</div><h2>Dear <em>${esc(gift.to)},</em></h2>${wish?'<div class="token">“I wish for '+esc(end(wish))+'”</div>':''}<p>${wish?'May there be room for this wish in the year ahead. Even a tiny step toward it counts.':'May the year ahead be gentle with you, even on the days when you’re still figuring out what you want.'}</p><p>Somewhere, someone paused in the middle of December to think about you. They remembered a moment you shared and put it into words. On a day when you wonder if you matter, come back to this letter.</p><div class="heart">♥</div><button class="mini" onclick="reveal(0)">Clear my wish and replay</button>`,gift.theme)
 }}
 const rituals=['Cocoa and a call','A song each','Christmas movie night','A walk under the lights']
 const ideas=['Make something warm, call each other and take the first sip together. Tell each other one thing you wish you’d been there for this year.','Each pick a song that reminds you of the other. Trade songs, press play together and tell each other why you picked them.','Pick a film, get your snacks and call each other. Count down from three before you press play. Stay on for the credits.','Take a photo of the loveliest lights near you. Trade photos and a voice note about the walk.']
@@ -724,7 +741,6 @@ ${rgb(gold)} RG .65 w 1 0 m 31 0 l S Q\n`
   }
   out+=star(53,747,4)+star(94,758,6)+'Q\n'
  }
- out+=type('Dear December',center,78,23,ink,true,'center')
  out+=`${rgb(gold)} RG .6 w\n`+rule(194,97,center-14,97)+rule(center+14,97,401,97)
  out+=`q 1 0 0 1 ${center} 97 cm ${rgb(red)} rg 0 4 m -12 -3 -3 -8 0 -3 c 3 -8 12 -3 0 4 c f Q\n`
  out+=star(center-83,780,4)+star(center+83,780,4)
@@ -735,21 +751,22 @@ ${rgb(gold)} RG .65 w 1 0 m 31 0 l S Q\n`
 // The browser shapes complex scripts and emoji using its installed fonts.
 // Draw only those lines as high-resolution strips and keep their Unicode text.
 function shaped(row,x,y,color,paper,canvas,ctx,objects,images){
+ const span=row.centered?342:column
  const scale=4,pt=row.size
- canvas.width=Math.ceil((column+6)*scale)
+ canvas.width=Math.ceil((span+6)*scale)
  canvas.height=Math.ceil(pt*1.52*scale)
  ctx.scale(scale,scale);ctx.fillStyle=paper;ctx.fillRect(0,0,canvas.width,canvas.height)
  ctx.font=font(pt,row.it);ctx.fillStyle=color
  const rtl=/^[\s\d\p{P}]*[\u0590-\u08ff]/u.test(row.s)
- ctx.direction=rtl?'rtl':'ltr';ctx.textAlign=rtl?'right':'left'
- const baseline=pt*1.11,tw=Math.min(column,ctx.measureText(row.s).width)
- ctx.fillText(row.s,rtl?column+3:3,baseline,column)
+ ctx.direction=rtl?'rtl':'ltr';ctx.textAlign=row.centered?'center':rtl?'right':'left'
+ const baseline=pt*1.11,tw=Math.min(span,ctx.measureText(row.s).width)
+ ctx.fillText(row.s,row.centered?span/2+3:rtl?span+3:3,baseline,span)
  const img=unbase(canvas.toDataURL('image/jpeg',.97).split(',')[1])
  const ref=objects.push([`<< /Type /XObject /Subtype /Image /Width ${canvas.width} /Height ${canvas.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${img.length} >>\nstream\n`,img,'\nendstream'])
  const id='L'+ref
  images.push('/'+id+' '+ref+' 0 R')
  const h=canvas.height/scale,w=canvas.width/scale
- const tx=rtl?x+column-tw:x
+ const tx=row.centered?center-tw/2:rtl?x+span-tw:x
  return `q ${num(w)} 0 0 -${num(h)} ${num(x-3)} ${num(y-baseline+h)} cm /${id} Do Q
 /Span << /ActualText <${unicode(row.s)}> >> BDC
 BT /R ${num(pt)} Tf 3 Tr ${num(tw/(pt*.5))} 0 0 -1 ${num(tx)} ${num(y)} Tm (0) Tj 0 Tr ET
@@ -777,7 +794,15 @@ function serialize(objects){
 return async function createLetterPdf(g,onProgress=()=>{}){
  const colors=Object.hasOwn(themes,g.theme)?themes[g.theme]:themes.Cottage
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
- const text=g.letter
+ const heading=greetingFor(g.to)
+ const bytes=latin(heading)
+ ctx.font=font(23,true)
+ const measured=bytes===null?ctx.measureText(heading).width:width(bytes,23,true)
+ const titleSize=Math.min(23,23*335/Math.max(1,measured))
+ // If the opening is already the heading, print that greeting just once.
+ const lines=g.letter.trim().split(/\r\n?|\n/)
+ const same=lines[0].trim().replace(/,$/,'')===heading
+ const text=same&&lines.length>1?lines.slice(1).join('\n').trim():g.letter
  if(!text.trim())throw Error('Empty letter')
  let pages=layout(text,ctx,14.5)
  if(pages.length===1&&pages[0].height<435)pages=layout(text,ctx,16)
@@ -793,6 +818,8 @@ return async function createLetterPdf(g,onProgress=()=>{}){
   const page=pages[i],images=[]
   const offset=121+(pages.length===1?Math.max(0,622-page.height)*.28:0)
   let body=`q 1 0 0 -1 0 ${H} cm\n`+stationery(colors,i+1,pages.length)
+  if(bytes!==null&&titleSize>=12)body+=type(heading,center,78,titleSize,colors[1],true,'center')
+  else body+=shaped({s:heading,size:Math.max(12,titleSize),it:true,centered:true},center-171,78,colors[1],colors[0],canvas,ctx,objects,images)
   for(const row of page.rows){
    const color=row.it?colors[2]:colors[1],y=offset+row.y
    body+=latin(row.s)===null?shaped(row,left,y,color,colors[0],canvas,ctx,objects,images):type(row.s,left,y,row.size,color,row.it)
@@ -818,7 +845,7 @@ async function downloadLetter(button,sender){
  if(!source?.letter?.trim()){status.textContent='Write a letter first.';return}
  button.disabled=true;status.textContent='Preparing your letter…'
  try{
-  const file=await letterPdf({letter:source.letter,theme:source.theme},(n,total)=>{status.textContent='Preparing page '+n+' of '+total+'…'})
+  const file=await letterPdf({letter:source.letter,theme:source.theme,to:source.to},(n,total)=>{status.textContent='Preparing page '+n+' of '+total+'…'})
   const name=Array.from(String(source.to||'').normalize('NFC').replace(/[^\p{L}\p{M}\p{N} -]/gu,'').trim()).slice(0,45).join('')
   saveFile(file,'application/pdf','Christmas-letter'+(name?'-for-'+name:'')+'.pdf')
   status.textContent='Your PDF is ready. If it opens in a new tab, use Share to save it.'
@@ -845,6 +872,7 @@ app.querySelectorAll('.photoStage img').forEach((el,i)=>el.src=playingMedia.phot
 function tickBox(key,label,on){
 return `<label class="tick"><input type="checkbox" onchange="${key}=this.checked"${checked(on)}>${label}</label>`}
 function postcard(){
+greet(gift.from);
 screen=postcard;signal=''
 let g=gift
 show(`<div class="label">Return post</div><h2>Dear <em>${esc(g.from)},</em></h2>
@@ -877,6 +905,7 @@ if(shareLight&&litSecond)reply.candles='yes'
 if(returnBook&&choose(gift,'book'))reply.original=letter
 return reply}
 function returnCard(g,previewing=false){
+greet(g.from);
 screen=()=>returnCard(g,previewing)
 show(`<div class="label">${g.original?'Our scrapbook':'Return post'}</div><h2>For <em>${esc(g.from)}</em></h2>
 ${g.signal?`<div class="hug sent">${hugGraphic(true)}</div><h3>${esc(g.signal)}</h3><p>From ${esc(g.to)}</p>`:g.candles?candleArt(true,true,g):village(true)}
@@ -887,6 +916,7 @@ ${g.mine?`<div class="bookpage">${starArt()}<h3>Our wishes</h3><p><b>${esc(g.fro
 ${g.rsvp?`<div class="token">${rituals[g.ritual]}<br>${esc(localTime(g.time))}<br><em>${esc(g.rsvp)}</em></div>`:''}
 ${previewing?`<p class="hint">Nothing has been sent yet.</p>${primary('Prepare to share','shareReply()')}${g.signal?backGift():'<button class="link" onclick="postcard()">Edit postcard</button>'}`:'<div class="row"><button onclick="window.print()">Print / Save PDF</button><button onclick="home()">Write a new letter</button></div>'}`,g.theme)}
 async function shareReply(){
+greet(gift.from);
 screen=shareReply
 let {from,theme}=gift
 payload=encode(makeReply())
@@ -914,6 +944,7 @@ chunks.push(value)
 return JSON.parse(await new Blob(chunks).text())
 }
 async function receive(s,attachments={}){
+greet('');
 try{
 stopSong()
 if(s.startsWith('v1.')||shortCode.test(s)){
@@ -943,12 +974,15 @@ if(!navigator.share||!container||!link)return
 const share=document.createElement('button')
 share.type='button';share.className='mini';share.textContent='Share '+title
 share.onclick=async()=>{
-try{await navigator.share({title:'Dear December',url:link})}
+try{await navigator.share({title:document.getElementById('greeting').textContent,url:link})}
 catch(e){if(e.name!=='AbortError'){share.textContent='Use the copy button instead';share.disabled=true}}
 }
 container.before(share)}
 function downloadGift(reply=false){
 let html=document.documentElement.cloneNode(true)
+html.querySelector('#greeting').textContent='Dear December'
+html.querySelector('#greeting').removeAttribute('title')
+html.querySelector('title').textContent='Dear December · Christmas letters'
 for(let sel of ['main','#snow','#woods','.sound'])html.querySelector(sel).replaceChildren()
 html.querySelector('.sound').setAttribute('aria-pressed','false')
 html.removeAttribute('data-gift')
